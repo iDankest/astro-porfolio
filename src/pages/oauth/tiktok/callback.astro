@@ -1,0 +1,52 @@
+---
+export const prerender = true;
+
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/global.css";
+---
+
+<Layout
+	title="TikTok OAuth Callback — ClipFarm"
+	description="OAuth redirect endpoint for ClipFarm Video Tool TikTok Login Kit."
+>
+	<main class="wrap">
+		<h1>TikTok authorization received</h1>
+		<p>
+			This page is the Login Kit redirect URI for ClipFarm Video Tool.
+			If you landed here after authorizing the app, you can close this tab
+			and return to the local publisher CLI.
+		</p>
+		<p class="mono" id="params"></p>
+		<p><a href="/">← Back to idankest.dev</a></p>
+	</main>
+</Layout>
+
+<script>
+	const el = document.getElementById("params");
+	if (el) {
+		const q = new URLSearchParams(window.location.search);
+		const code = q.get("code");
+		const state = q.get("state");
+		const err = q.get("error");
+		if (err) el.textContent = `error=${err}`;
+		else if (code) el.textContent = `code received · state=${state ?? "—"}`;
+		else el.textContent = "Waiting for OAuth query params…";
+	}
+</script>
+
+<style>
+	.wrap {
+		width: min(640px, calc(100% - 2rem));
+		margin: 4rem auto;
+		color: var(--text, #e8e6e1);
+		line-height: 1.6;
+	}
+	h1 { font-size: 1.6rem; margin-bottom: 1rem; }
+	.mono {
+		font-family: var(--font-mono, ui-monospace, monospace);
+		font-size: 0.85rem;
+		color: var(--muted, #9a968c);
+		word-break: break-all;
+	}
+	a { color: inherit; }
+</style>
