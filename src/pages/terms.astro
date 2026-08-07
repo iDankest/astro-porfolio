@@ -1,0 +1,92 @@
+---
+export const prerender = true;
+
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+---
+
+<Layout
+	title="Terms of Service — ClipFarm Video Tool | idankest.dev"
+	description="Terms of Service for the ClipFarm Video Tool used to publish short-form TikTok content via official APIs."
+>
+	<main class="legal">
+		<a class="back" href="/">← idankest.dev</a>
+		<h1>Terms of Service</h1>
+		<p class="meta">ClipFarm Video Tool · Last updated: August 7, 2026</p>
+
+		<p>
+			This application (“ClipFarm Video Tool”) is an internal content tooling used to
+			render and publish our own short-form videos (including Clash of Clans and
+			similar campaigns) to TikTok through TikTok’s official APIs.
+		</p>
+
+		<h2>Authorization</h2>
+		<p>
+			By authorizing this app with TikTok Login / OAuth, you allow it to upload
+			and/or publish content to the TikTok account you connect. The app is intended
+			for accounts we operate or that explicitly consent.
+		</p>
+
+		<h2>Acceptable use</h2>
+		<ul>
+			<li>No spam, scams, or deceptive content.</li>
+			<li>No unauthorized posting on third-party accounts.</li>
+			<li>You must comply with TikTok’s Terms of Service and Community Guidelines.</li>
+		</ul>
+
+		<h2>Access</h2>
+		<p>
+			We may revoke API access if the integration is abused. You may disconnect the
+			app at any time from TikTok Settings → Security → Apps and permissions.
+		</p>
+
+		<h2>Contact</h2>
+		<p>
+			Questions:
+			<a href="mailto:kilijes@gmail.com">kilijes@gmail.com</a>
+			·
+			<a href="https://idankest.dev">idankest.dev</a>
+		</p>
+
+		<p class="also">
+			Also see:
+			<a href="/privacy">Privacy Policy</a>
+		</p>
+	</main>
+</Layout>
+
+<style>
+	.legal {
+		width: min(720px, calc(100% - 2rem));
+		margin: 3rem auto 5rem;
+		color: var(--text, #e8e6e1);
+		line-height: 1.65;
+	}
+	.back {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		color: var(--muted, #9a968c);
+		text-decoration: none;
+		font-size: 0.9rem;
+	}
+	.back:hover { color: var(--text, #e8e6e1); }
+	h1 {
+		font-size: clamp(1.8rem, 4vw, 2.4rem);
+		margin: 0 0 0.5rem;
+		letter-spacing: -0.02em;
+	}
+	.meta {
+		color: var(--muted, #9a968c);
+		margin: 0 0 2rem;
+		font-size: 0.95rem;
+	}
+	h2 {
+		font-size: 1.15rem;
+		margin: 2rem 0 0.75rem;
+	}
+	p, li { color: var(--text, #e8e6e1); opacity: 0.92; }
+	ul { padding-left: 1.25rem; }
+	li { margin: 0.35rem 0; }
+	a { color: inherit; text-underline-offset: 3px; }
+	.also { margin-top: 2.5rem; color: var(--muted, #9a968c); }
+</style>

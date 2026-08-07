@@ -23,6 +23,11 @@ const year = new Date().getFullYear();
 				<span class="status-dot"></span>
 				Actualmente disponible para nuevos proyectos
 			</span>
+			<nav class="footer-legal" aria-label="Legal">
+				<a href="/terms">Terms</a>
+				<span aria-hidden="true">·</span>
+				<a href="/privacy">Privacy</a>
+			</nav>
 			<a href="#inicio" class="back-top">
 				<span>Volver arriba</span>
 				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -106,6 +111,24 @@ const year = new Date().getFullYear();
 		letter-spacing: 0.08em;
 		color: var(--text-dim);
 	}
+
+	.footer-legal {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		color: var(--text-dim);
+	}
+
+	.footer-legal a {
+		color: var(--text-dim);
+		text-decoration: none;
+		transition: color 0.3s;
+	}
+
+	.footer-legal a:hover { color: var(--acid); }
 
 	.status-dot {
 		width: 6px;

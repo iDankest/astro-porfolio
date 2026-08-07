@@ -1,0 +1,98 @@
+---
+export const prerender = true;
+
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+---
+
+<Layout
+	title="Privacy Policy — ClipFarm Video Tool | idankest.dev"
+	description="Privacy Policy for the ClipFarm Video Tool TikTok OAuth and Content Posting integration."
+>
+	<main class="legal">
+		<a class="back" href="/">← idankest.dev</a>
+		<h1>Privacy Policy</h1>
+		<p class="meta">ClipFarm Video Tool · Last updated: August 7, 2026</p>
+
+		<p>
+			This Privacy Policy explains how ClipFarm Video Tool handles data when you
+			connect a TikTok account for content publishing.
+		</p>
+
+		<h2>Data we process</h2>
+		<ul>
+			<li>TikTok OAuth tokens (access/refresh) and open_id</li>
+			<li>Basic profile information needed to identify the authorized account</li>
+			<li>Local video files and metadata we generate for captions/titles</li>
+		</ul>
+
+		<h2>Purpose</h2>
+		<p>
+			We use this data only to upload/publish our videos to the TikTok account you
+			authorize via the official Content Posting API.
+		</p>
+
+		<h2>Sharing and selling</h2>
+		<p>
+			We do not sell personal data. We do not scrape other users’ content. Data is
+			stored locally/securely for the operator of this tool and shared with TikTok
+			only as required to perform the authorized API actions.
+		</p>
+
+		<h2>Retention and revocation</h2>
+		<p>
+			Tokens are kept while the integration is active. You can revoke access anytime
+			in TikTok Settings → Security → Apps and permissions. After revocation we stop
+			using those tokens.
+		</p>
+
+		<h2>Contact</h2>
+		<p>
+			Privacy questions:
+			<a href="mailto:kilijes@gmail.com">kilijes@gmail.com</a>
+			·
+			<a href="https://idankest.dev">idankest.dev</a>
+		</p>
+
+		<p class="also">
+			Also see:
+			<a href="/terms">Terms of Service</a>
+		</p>
+	</main>
+</Layout>
+
+<style>
+	.legal {
+		width: min(720px, calc(100% - 2rem));
+		margin: 3rem auto 5rem;
+		color: var(--text, #e8e6e1);
+		line-height: 1.65;
+	}
+	.back {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		color: var(--muted, #9a968c);
+		text-decoration: none;
+		font-size: 0.9rem;
+	}
+	.back:hover { color: var(--text, #e8e6e1); }
+	h1 {
+		font-size: clamp(1.8rem, 4vw, 2.4rem);
+		margin: 0 0 0.5rem;
+		letter-spacing: -0.02em;
+	}
+	.meta {
+		color: var(--muted, #9a968c);
+		margin: 0 0 2rem;
+		font-size: 0.95rem;
+	}
+	h2 {
+		font-size: 1.15rem;
+		margin: 2rem 0 0.75rem;
+	}
+	p, li { color: var(--text, #e8e6e1); opacity: 0.92; }
+	ul { padding-left: 1.25rem; }
+	li { margin: 0.35rem 0; }
+	a { color: inherit; text-underline-offset: 3px; }
+	.also { margin-top: 2.5rem; color: var(--muted, #9a968c); }
+</style>
