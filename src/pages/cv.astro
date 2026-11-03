@@ -6,7 +6,7 @@ import { projects } from "../data/proyects.js";
 import { techs } from "../data/techs.js";
 import "../styles/global.css";
 
-const featuredNames = ["Reelify", "PrismaCrawler 2.0", "VoicePrompt", "Orbix"];
+const featuredNames = ["Reelify", "Keytrends 3D Landing", "PrismaCrawler 2.0", "VoicePrompt"];
 const featuredProjects = featuredNames
 	.map((name) => projects.find((project) => project.name === name))
 	.filter(Boolean);
@@ -22,19 +22,29 @@ const contacts = [
 const skills = [
 	{
 		label: "Front-End",
-		items: ["Astro", "Vue", "React", "Nuxt", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion"],
+		items: ["Next.js", "Astro", "Vue", "React", "Nuxt", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion"],
 	},
 	{
 		label: "Back-End",
-		items: ["Node.js", "Express", "PHP", "Symfony", "Go", "PostgreSQL", "MySQL", "REST APIs"],
+		items: ["Node.js", "Express", "GraphQL", "PHP", "Symfony", "Go", "PostgreSQL", "MySQL", "REST APIs"],
 	},
 	{
 		label: "Tools & IA",
-		items: ["Git", "Docker", "Python", "Gemini AI", "Swift", "Rust", "Figma"],
+		items: ["Automatizaciones IA", "Git", "Docker", "Python", "Gemini AI", "JIRA", "Swift", "Rust", "Figma"],
 	},
 ];
 
 const experience = [
+	{
+		period: "Jul 2026 - Actualidad",
+		role: "Desarrollador Web",
+		company: "Keytrends",
+		points: [
+			"Desarrollo de productos web en remoto con Next.js y GraphQL, con foco primordial en automatizaciones con IA y flujos de trabajo eficientes.",
+			"Desarrollo y maquetacion de interfaces web, integracion de APIs y resolucion de incidencias.",
+			"Colaboracion con el equipo mediante Git y flujos de trabajo en JIRA.",
+		],
+	},
 	{
 		period: "Dic 2025 - Mar 2026",
 		role: "Tecnico en reparaciones y ventas",
@@ -66,7 +76,7 @@ const experience = [
 
 const education = [
 	{
-		period: "2026 - En curso",
+		period: "2026",
 		title: "Desarrollo Web Full Stack + IA",
 		center: "Ironhack",
 	},

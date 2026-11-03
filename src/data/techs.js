@@ -37,4 +37,9 @@ export const techs = {
     strapi: { name: "Strapi", icon: "simple-icons:strapi" },
     sass: { name: "Sass", icon: "devicon:sass" },
     figma: { name: "Figma", icon: "devicon:figma" },
+    next: { name: "Next.js", icon: "devicon:nextjs" },
+    graphql: { name: "GraphQL", icon: "simple-icons:graphql" },
+    three: { name: "Three.js", icon: "devicon:threejs" },
+    gsap: { name: "GSAP", icon: "simple-icons:greensock" },
+    jira: { name: "JIRA", icon: "devicon:jira" },
 };

@@ -11,6 +11,7 @@ import prismacrawler from '../assets/projects/prismacrawler.png';
 import prismacrawler2 from '../assets/projects/prismacrawler-2.png';
 import reelify from '../assets/projects/reelify.png';
 import voiceprompt from '../assets/projects/voiceprompt.png';
+import keytrends3d from '../assets/projects/keytrends-3d.png';
 
 /**
  * @typedef {Object} Project
@@ -40,6 +41,17 @@ export const projects = [
         tech: ["swift", "rust", "astro", "tailwind"],
         description: "Grabadora de pantalla, capturas y editor nativo para macOS. Swift para la experiencia nativa, Rust para el servicio local, y una IA que escribe el post de LinkedIn y X mientras exporta tu demo.",
         featured: true,
+    },
+    {
+        name: "Keytrends 3D Landing",
+        tag: "Next.js · 3D Web",
+        tagline: "Landing interactiva 3D con Three.js, GSAP y React Three Fiber",
+        cover: keytrends3d,
+        coverAlt: "Landing 3D interactiva para Keytrends con Three.js y React Three Fiber",
+        kind: "web",
+        tech: ["next", "three", "react", "ts", "gsap", "tailwind"],
+        description: "Landing interactiva desarrollada como prueba técnica (Prueba Kimi): logo 3D reactivo al scroll, visualización WebGL con Three.js y React Three Fiber, animaciones de precisión con GSAP ScrollTrigger y scroll fluido con Lenis.",
+        url: "https://keytrends-landing.vercel.app",
     },
     {
         name: "PrismaCrawler 2.0",
