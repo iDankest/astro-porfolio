@@ -52,6 +52,7 @@ export const projects = [
         tech: ["next", "three", "react", "ts", "gsap", "tailwind"],
         description: "Landing interactiva desarrollada como prueba técnica (Prueba Kimi): logo 3D reactivo al scroll, visualización WebGL con Three.js y React Three Fiber, animaciones de precisión con GSAP ScrollTrigger y scroll fluido con Lenis.",
         url: "https://keytrends-landing.vercel.app",
+        video: "/videos/keytrends.webm",
     },
     {
         name: "PrismaCrawler 2.0",
