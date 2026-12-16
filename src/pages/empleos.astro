@@ -345,14 +345,18 @@ export const prerender = true;
             <span class="cv-dropzone-title">Arrastra tu CV en PDF o haz clic para seleccionarlo</span>
             <span class="cv-dropzone-sub">También acepta archivos <code>.txt</code> / <code>.md</code></span>
           </label>
+          <div id="cv-file-ready" class="cv-file-ready" hidden>
+            <div class="cv-file-ready-info">
+              <strong id="cv-file-name"></strong>
+              <span>Cargado en local · listo para analizar</span>
+            </div>
+            <button type="button" id="btn-remove-cv-file" class="btn-text">Quitar</button>
+          </div>
           <p class="cv-parse-status" id="cv-parse-status" aria-live="polite"></p>
         </div>
 
         <div class="dialog-section">
-          <div class="cv-label-row">
-            <label for="cv-text-input" class="cv-field-label">O pega el texto de tu CV / resumen técnico</label>
-            <button type="button" id="btn-parse-cv-text" class="btn-text">Detectar del texto</button>
-          </div>
+          <label for="cv-text-input" class="cv-field-label">O pega el texto de tu CV / resumen técnico</label>
           <textarea
             id="cv-text-input"
             class="cv-textarea"
@@ -361,65 +365,70 @@ export const prerender = true;
           ></textarea>
         </div>
 
-        <div class="cv-grid-fields">
-          <div class="cv-field">
-            <label for="cv-label-input" class="cv-field-label">Nombre o etiqueta (opcional)</label>
-            <input type="text" id="cv-label-input" class="cv-input" maxlength="48" placeholder="Ej. Laura Gómez · Frontend Vue">
+        <details id="cv-manual-details" class="cv-manual-details">
+          <summary id="cv-manual-summary" class="cv-manual-summary">Ajustar datos y tecnologías manualmente (opcional)</summary>
+          <div class="cv-manual-body">
+            <div class="cv-grid-fields">
+              <div class="cv-field">
+                <label for="cv-label-input" class="cv-field-label">Nombre o etiqueta (opcional)</label>
+                <input type="text" id="cv-label-input" class="cv-input" maxlength="48" placeholder="Ej. Laura Gómez · Frontend Vue">
+              </div>
+
+              <div class="cv-field">
+                <label for="cv-role-select" class="cv-field-label">Enfoque principal</label>
+                <select id="cv-role-select" class="cv-select">
+                  <option value="fullstack">Full-Stack / Web</option>
+                  <option value="frontend">Front-End</option>
+                  <option value="backend">Back-End</option>
+                  <option value="data">Datos / Python</option>
+                </select>
+              </div>
+
+              <div class="cv-field">
+                <label for="cv-exp-select" class="cv-field-label">Experiencia en desarrollo</label>
+                <select id="cv-exp-select" class="cv-select">
+                  <option value="sin-experiencia">0 – 11 meses / Bootcamp / DAW</option>
+                  <option value="1-ano">1 año – 1,5 años</option>
+                  <option value="2-mas">~2 años</option>
+                </select>
+              </div>
+
+              <div class="cv-field">
+                <label for="cv-english-select" class="cv-field-label">Nivel de inglés</label>
+                <select id="cv-english-select" class="cv-select">
+                  <option value="none">Básico / lectura técnica</option>
+                  <option value="b1">B1 intermedio</option>
+                  <option value="high">B2 / C1 fluido</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="dialog-section">
+              <label class="check-item">
+                <input type="checkbox" id="cv-gc-check">
+                <span>Resido o puedo trabajar presencialmente en Gran Canaria</span>
+              </label>
+            </div>
+
+            <div class="dialog-section">
+              <label for="cv-skills-input" class="cv-field-label">Tecnologías (separadas por coma)</label>
+              <input
+                type="text"
+                id="cv-skills-input"
+                class="cv-input cv-input--mono"
+                placeholder="Vue, Tailwind CSS, TypeScript, JavaScript, Node.js, Git, SQL"
+              >
+              <ul id="cv-skills-preview" class="dialog-skills" aria-live="polite"></ul>
+            </div>
           </div>
-
-          <div class="cv-field">
-            <label for="cv-role-select" class="cv-field-label">Enfoque principal</label>
-            <select id="cv-role-select" class="cv-select">
-              <option value="fullstack">Full-Stack / Web</option>
-              <option value="frontend">Front-End</option>
-              <option value="backend">Back-End</option>
-              <option value="data">Datos / Python</option>
-            </select>
-          </div>
-
-          <div class="cv-field">
-            <label for="cv-exp-select" class="cv-field-label">Experiencia en desarrollo</label>
-            <select id="cv-exp-select" class="cv-select">
-              <option value="sin-experiencia">0 – 11 meses / Bootcamp / DAW</option>
-              <option value="1-ano">1 año – 1,5 años</option>
-              <option value="2-mas">~2 años</option>
-            </select>
-          </div>
-
-          <div class="cv-field">
-            <label for="cv-english-select" class="cv-field-label">Nivel de inglés</label>
-            <select id="cv-english-select" class="cv-select">
-              <option value="none">Básico / lectura técnica</option>
-              <option value="b1">B1 intermedio</option>
-              <option value="high">B2 / C1 fluido</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="dialog-section">
-          <label class="check-item">
-            <input type="checkbox" id="cv-gc-check">
-            <span>Resido o puedo trabajar presencialmente en Gran Canaria</span>
-          </label>
-        </div>
-
-        <div class="dialog-section">
-          <label for="cv-skills-input" class="cv-field-label">Tecnologías detectadas (puedes añadir o quitar separadas por coma)</label>
-          <input
-            type="text"
-            id="cv-skills-input"
-            class="cv-input cv-input--mono"
-            placeholder="Vue, Tailwind CSS, TypeScript, JavaScript, Node.js, Git, SQL"
-          >
-          <ul id="cv-skills-preview" class="dialog-skills" aria-live="polite"></ul>
-        </div>
+        </details>
 
         <footer class="dialog-footer dialog-footer--spread">
           <div class="dialog-footer-left">
-            <button type="button" id="btn-dialog-load-demo" class="btn-outline">Cargar demo</button>
-            <button type="button" id="btn-dialog-clear-cv" class="btn-text">Borrar CV</button>
+            <button type="button" id="btn-dialog-load-demo" class="btn-outline">Probar con perfil demo</button>
+            <button type="button" id="btn-dialog-clear-cv" class="btn-text" hidden>Borrar CV</button>
           </div>
-          <button type="submit" id="btn-save-cv" class="btn-acid">Analizar y calcular →</button>
+          <button type="submit" id="btn-save-cv" class="btn-acid">Analizar mi CV →</button>
         </footer>
       </form>
 
@@ -502,7 +511,7 @@ export const prerender = true;
         </section>
 
         <footer class="dialog-footer dialog-footer--spread">
-          <button type="button" id="btn-cv-back-edit" class="btn-outline">← Editar perfil</button>
+          <button type="button" id="btn-cv-back-edit" class="btn-outline">← Ajustar perfil</button>
           <button type="button" id="btn-cv-apply-close" class="btn-acid" disabled>Ver mis ofertas ordenadas →</button>
         </footer>
       </div>

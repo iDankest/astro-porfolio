@@ -191,9 +191,13 @@
   const cvForm = document.getElementById("cv-form");
   const cvDropzone = document.getElementById("cv-dropzone");
   const cvPdfInput = document.getElementById("cv-pdf-input");
+  const cvFileReady = document.getElementById("cv-file-ready");
+  const cvFileName = document.getElementById("cv-file-name");
+  const btnRemoveCvFile = document.getElementById("btn-remove-cv-file");
   const cvParseStatus = document.getElementById("cv-parse-status");
   const cvTextInput = document.getElementById("cv-text-input");
-  const btnParseCvText = document.getElementById("btn-parse-cv-text");
+  const cvManualDetails = document.getElementById("cv-manual-details");
+  const cvManualSummary = document.getElementById("cv-manual-summary");
   const cvLabelInput = document.getElementById("cv-label-input");
   const cvRoleSelect = document.getElementById("cv-role-select");
   const cvExpSelect = document.getElementById("cv-exp-select");
@@ -203,6 +207,7 @@
   const cvSkillsPreview = document.getElementById("cv-skills-preview");
   const btnDialogLoadDemo = document.getElementById("btn-dialog-load-demo");
   const btnDialogClearCv = document.getElementById("btn-dialog-clear-cv");
+  const btnSaveCv = document.getElementById("btn-save-cv");
 
   const cvStepForm = document.getElementById("cv-form");
   const cvStepResult = document.getElementById("cv-step-result");
@@ -1028,8 +1033,22 @@
     cvParseStatus.classList.toggle("is-error", isError);
   }
 
-  function fillCvModalFromProfile(profile) {
-    cvTextInput.value = profile.rawText || "";
+  let pendingCvFile = null;
+  let hasNewSource = false;
+  let manualTouched = { label: false, role: false, exp: false, english: false, gc: false, skills: false };
+
+  function resetManualTouched() {
+    manualTouched = { label: false, role: false, exp: false, english: false, gc: false, skills: false };
+  }
+
+  function clearPendingCvFile() {
+    pendingCvFile = null;
+    if (cvDropzone) cvDropzone.classList.remove("is-loaded");
+    if (cvFileName) cvFileName.textContent = "";
+    if (cvFileReady) cvFileReady.hidden = true;
+  }
+
+  function setManualFieldsFromProfile(profile) {
     cvLabelInput.value = profile.isDemo ? "" : profile.label || "";
     cvRoleSelect.value = profile.roleFocus || "fullstack";
     cvExpSelect.value = profile.experienceBucket || "sin-experiencia";
@@ -1038,17 +1057,6 @@
     const skills = profile.knownSkills || [];
     cvSkillsInput.value = skills.join(", ");
     renderCvSkillsPreview(skills);
-    setCvStatus("");
-  }
-
-  function applyParsedCvToForm(parsed) {
-    cvLabelInput.value = parsed.label || "";
-    cvRoleSelect.value = parsed.roleFocus || "fullstack";
-    cvExpSelect.value = parsed.experienceBucket || "sin-experiencia";
-    cvEnglishSelect.value = parsed.englishLevel || "none";
-    cvGcCheck.checked = Boolean(parsed.inGranCanaria);
-    cvSkillsInput.value = (parsed.knownSkills || []).join(", ");
-    renderCvSkillsPreview(parsed.knownSkills || []);
   }
 
   async function handleCvFile(file) {
@@ -1063,13 +1071,17 @@
     setCvStatus(isPdf ? "Leyendo PDF en local dentro de tu navegador…" : "Leyendo archivo…");
     try {
       const text = isPdf ? await CVEngine.extractTextFromPdf(file) : await file.text();
-      cvTextInput.value = text.slice(0, 12000);
-      const parsed = CVEngine.parseCvText(text, { fileName: file.name });
-      applyParsedCvToForm(parsed);
-      setCvStatus(
-        `Listo: ${parsed.knownSkills.length} tecnologías detectadas en «${file.name}» sin subir nada a servidores.`
-      );
+      pendingCvFile = { fileName: file.name, text: text.slice(0, 12000) };
+      hasNewSource = true;
+      resetManualTouched();
+      cvTextInput.value = "";
+      if (cvFileName) cvFileName.textContent = file.name;
+      if (cvFileReady) cvFileReady.hidden = false;
+      if (cvDropzone) cvDropzone.classList.add("is-loaded");
+      if (btnSaveCv) btnSaveCv.textContent = "Analizar mi CV →";
+      setCvStatus("Archivo listo en local (sin subir a servidores). Pulsa «Analizar mi CV» para interpretarlo.");
     } catch (err) {
+      clearPendingCvFile();
       setCvStatus(err instanceof Error ? err.message : "No se pudo leer el archivo.", true);
     }
   }
@@ -1325,7 +1337,33 @@
   function openCvDialog() {
     if (!cvDialog || typeof cvDialog.showModal !== "function") return;
     showCvFormStep();
-    fillCvModalFromProfile(savedUserCv || buildDemoProfile());
+    clearPendingCvFile();
+    hasNewSource = false;
+    resetManualTouched();
+    if (cvManualDetails) cvManualDetails.open = false;
+    cvTextInput.value = "";
+    setCvStatus("");
+
+    if (savedUserCv) {
+      setManualFieldsFromProfile(savedUserCv);
+      if (cvManualSummary) {
+        cvManualSummary.textContent = `Editar mi perfil guardado (${savedUserCv.label} · ${savedUserCv.knownSkills.length} tecnologías)`;
+      }
+      if (btnDialogClearCv) btnDialogClearCv.hidden = false;
+      if (btnSaveCv) btnSaveCv.textContent = "Analizar / recalcular →";
+    } else {
+      cvLabelInput.value = "";
+      cvRoleSelect.value = "fullstack";
+      cvExpSelect.value = "sin-experiencia";
+      cvEnglishSelect.value = "none";
+      cvGcCheck.checked = false;
+      cvSkillsInput.value = "";
+      renderCvSkillsPreview([]);
+      if (cvManualSummary) cvManualSummary.textContent = "Ajustar datos manualmente (opcional)";
+      if (btnDialogClearCv) btnDialogClearCv.hidden = true;
+      if (btnSaveCv) btnSaveCv.textContent = "Analizar mi CV →";
+    }
+
     cvDialog.showModal();
   }
 
@@ -1645,26 +1683,51 @@
     });
   }
 
-  btnParseCvText?.addEventListener("click", () => {
-    if (!CVEngine) return;
-    const raw = cvTextInput.value.trim();
-    if (!raw) {
-      setCvStatus("Pega primero el texto de tu CV arriba.", true);
-      return;
-    }
-    const parsed = CVEngine.parseCvText(raw);
-    applyParsedCvToForm(parsed);
-    setCvStatus(`Detectadas ${parsed.knownSkills.length} tecnologías del texto.`);
+  btnRemoveCvFile?.addEventListener("click", () => {
+    clearPendingCvFile();
+    hasNewSource = Boolean(cvTextInput.value.trim());
+    setCvStatus("");
+  });
+
+  cvTextInput?.addEventListener("input", () => {
+    hasNewSource = Boolean(pendingCvFile) || Boolean(cvTextInput.value.trim());
+    if (btnSaveCv) btnSaveCv.textContent = "Analizar mi CV →";
+  });
+
+  cvLabelInput?.addEventListener("input", () => {
+    manualTouched.label = true;
+  });
+  cvRoleSelect?.addEventListener("change", () => {
+    manualTouched.role = true;
+  });
+  cvExpSelect?.addEventListener("change", () => {
+    manualTouched.exp = true;
+  });
+  cvEnglishSelect?.addEventListener("change", () => {
+    manualTouched.english = true;
+  });
+  cvGcCheck?.addEventListener("change", () => {
+    manualTouched.gc = true;
   });
 
   cvSkillsInput?.addEventListener("input", () => {
+    manualTouched.skills = true;
     if (!CVEngine) return;
     renderCvSkillsPreview(CVEngine.parseSkillsFromString(cvSkillsInput.value));
   });
 
   btnDialogLoadDemo?.addEventListener("click", () => {
-    fillCvModalFromProfile(buildDemoProfile());
-    setCvStatus("Cargado el perfil demo de Kilian en el formulario.");
+    const demo = buildDemoProfile();
+    clearPendingCvFile();
+    hasNewSource = false;
+    resetManualTouched();
+    setManualFieldsFromProfile(demo);
+    cvLabelInput.value = demo.label;
+    setActiveProfile(demo);
+    state.sort = "match";
+    sortSelect.value = "match";
+    render();
+    startCvDiagnosticSequence(demo);
   });
 
   btnDialogClearCv?.addEventListener("click", () => {
@@ -1678,31 +1741,71 @@
   cvForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!CVEngine) return;
-    const text = cvTextInput.value.trim();
-    const parsedFromText = text ? CVEngine.parseCvText(text) : { knownSkills: [] };
-    const manualSkills = CVEngine.parseSkillsFromString(cvSkillsInput.value);
-    const mergedSkills = manualSkills.length > 0 ? manualSkills : parsedFromText.knownSkills;
+    const sourceText = pendingCvFile?.text || cvTextInput.value.trim();
+    const pastedSkills = CVEngine.parseSkillsFromString(cvSkillsInput.value);
+    let nextProfileData;
 
-    const cleanProfile = sanitizeUserCv({
-      label: cvLabelInput.value.trim() || parsedFromText.label || "Mi CV",
-      roleFocus: cvRoleSelect.value,
-      experienceBucket: cvExpSelect.value,
-      englishLevel: cvEnglishSelect.value,
-      inGranCanaria: cvGcCheck.checked,
-      knownSkills: mergedSkills,
-      rawText: text,
-    });
+    if (hasNewSource && sourceText) {
+      const parsed = CVEngine.parseCvText(
+        sourceText,
+        pendingCvFile ? { fileName: pendingCvFile.fileName } : {}
+      );
+      nextProfileData = {
+        label:
+          (manualTouched.label && cvLabelInput.value.trim()) ||
+          parsed.label ||
+          "Mi CV",
+        roleFocus: manualTouched.role ? cvRoleSelect.value : parsed.roleFocus,
+        experienceBucket: manualTouched.exp ? cvExpSelect.value : parsed.experienceBucket,
+        englishLevel: manualTouched.english ? cvEnglishSelect.value : parsed.englishLevel,
+        inGranCanaria: manualTouched.gc ? cvGcCheck.checked : parsed.inGranCanaria,
+        knownSkills:
+          manualTouched.skills && pastedSkills.length > 0
+            ? pastedSkills
+            : parsed.knownSkills,
+        rawText: sourceText,
+      };
+      setManualFieldsFromProfile({ ...nextProfileData, isDemo: false });
+    } else {
+      if (pastedSkills.length === 0 && !sourceText) {
+        setCvStatus("Sube tu CV en PDF, pega el texto o añade tus tecnologías en ajuste manual.", true);
+        return;
+      }
+      nextProfileData = {
+        label: cvLabelInput.value.trim() || savedUserCv?.label || "Mi CV",
+        roleFocus: cvRoleSelect.value,
+        experienceBucket: cvExpSelect.value,
+        englishLevel: cvEnglishSelect.value,
+        inGranCanaria: cvGcCheck.checked,
+        knownSkills: pastedSkills,
+        rawText: sourceText || savedUserCv?.rawText || "",
+      };
+    }
 
+    const cleanProfile = sanitizeUserCv(nextProfileData);
     savedUserCv = cleanProfile;
     persistUserCv(cleanProfile);
     setActiveProfile(cleanProfile);
     state.sort = "match";
     sortSelect.value = "match";
     render();
+    hasNewSource = false;
+    clearPendingCvFile();
+    resetManualTouched();
+    if (cvManualSummary) {
+      cvManualSummary.textContent = `Editar mi perfil guardado (${cleanProfile.label} · ${cleanProfile.knownSkills.length} tecnologías)`;
+    }
+    if (btnDialogClearCv) btnDialogClearCv.hidden = false;
     startCvDiagnosticSequence(cleanProfile);
   });
 
-  btnCvBackEdit?.addEventListener("click", showCvFormStep);
+  btnCvBackEdit?.addEventListener("click", () => {
+    showCvFormStep();
+    if (cvManualDetails) cvManualDetails.open = true;
+    hasNewSource = false;
+    resetManualTouched();
+    if (btnSaveCv) btnSaveCv.textContent = "Recalcular compatibilidad →";
+  });
 
   btnCvApplyClose?.addEventListener("click", () => {
     clearScanTimers();

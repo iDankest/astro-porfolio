@@ -240,16 +240,18 @@
   }
 
   function inferDisplayLabel(text, meta) {
-    if (meta && meta.fileName) {
-      return meta.fileName
-        .replace(/\.(pdf|txt|md)$/i, "")
-        .replace(/\b(?:cv|curriculum|vitae|resume)\b/gi, "")
-        .replace(/[_-]+/g, " ")
-        .trim()
-        .slice(0, 42) || "Tu CV";
+    const raw = String(text || "");
+    const skipHeadings = /^(?:curr[ií]culum(?:\s+vitae)?|cv|resume|resumen|perfil(?:\s+profesional)?|contacto|sobre\s+m[ií]|about\s+me|experiencia(?:\s+laboral)?|educaci[oó]n|formaci[oó]n|habilidades|tecnolog[ií]as|skills|idiomas|proyectos|disponible(?:\s+para)?)$/i;
+
+    const head = raw.slice(0, 800);
+    const nameRoleMatch = head.match(
+      /([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,2})\s+(?:Front[- ]?End|Back[- ]?End|Full[- ]?Stack|Desarrollador(?:a)?|Developer|Software|Web\s+Dev|Ingenier[oa]|Engineer|Programador(?:a)?)\b/u
+    );
+    if (nameRoleMatch && !skipHeadings.test(nameRoleMatch[1].trim())) {
+      return nameRoleMatch[1].trim().slice(0, 44);
     }
-    const skipHeadings = /^(?:curr[ií]culum(?:\s+vitae)?|cv|resume|resumen|perfil(?:\s+profesional)?|contacto|sobre\s+m[ií]|about\s+me|experiencia(?:\s+laboral)?|educaci[oó]n|formaci[oó]n|habilidades|tecnolog[ií]as|skills|idiomas|proyectos)$/i;
-    const lines = String(text || "")
+
+    const lines = raw
       .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(
@@ -257,9 +259,20 @@
           l.length >= 3 &&
           l.length <= 44 &&
           !skipHeadings.test(l) &&
+          !/^(?:[A-ZÁÉÍÓÚÑ]\s+){4,}/.test(l) &&
           !/@|http|tel:|www\.|\d{4,}/.test(l)
       );
-    return lines[0] || "CV cargado en navegador";
+    if (lines[0]) return lines[0];
+
+    if (meta && meta.fileName) {
+      return meta.fileName
+        .replace(/\.(pdf|txt|md)$/i, "")
+        .replace(/\b(?:cv|curriculum|vitae|resume)\b/gi, "")
+        .replace(/[_-]+/g, " ")
+        .trim()
+        .slice(0, 42) || "Tu perfil";
+    }
+    return "Tu perfil";
   }
 
   function parseCvText(text, meta = {}) {
@@ -270,8 +283,12 @@
     for (const [skill, pattern] of SKILL_PATTERNS) {
       if (pattern.test(raw)) detected.push(skill);
     }
-    // Check standalone C language carefully
-    if (/(?:^|[\s,;/|(])c(?:$|[\s,;/)])/i.test(raw) && !/\b(?:c\+\+|c#)\b/i.test(raw)) {
+    // Strip spaced-out uppercase PDF banners (e.g. "S T A C K") and check explicit standalone C
+    const cleanedForC = raw.replace(/\b(?:[A-ZÁÉÍÓÚÑ]\s+){3,}[A-ZÁÉÍÓÚÑ]\b/g, " ");
+    if (
+      /(?:^|[,;/|(]\s*|\blenguaje\s+|\blanguage\s+)C(?=$|[\s,;/)])/u.test(cleanedForC) &&
+      !/\b(?:c\+\+|c#)\b/i.test(raw)
+    ) {
       detected.push("C");
     }
 
