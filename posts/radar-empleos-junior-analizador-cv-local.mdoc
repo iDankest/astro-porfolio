@@ -1,0 +1,53 @@
+---
+title: Cómo construí un radar de empleos junior con analizador de CV local
+publishedDate: 2026-12-16
+description: Cómo diseñé una herramienta abierta para perfiles junior con análisis de CV en el navegador, PDF.js, localStorage y cero costes de servidor.
+category: frontend
+tags:
+  - frontend
+  - javascript
+  - arquitectura
+  - empleo-junior
+tech:
+  - astro
+  - js
+  - css
+  - html
+draft: false
+---
+
+Buscar el primer empleo (o el segundo) en desarrollo web en España suele tener el mismo cuello de botella: portales con ruido, ofertas etiquetadas como *junior* que exigen tres años de experiencia, vacantes sin rango salarial publicado y requisitos de idioma poco claros hasta que ya has leído diez párrafos.
+
+Para ordenar mi propia búsqueda decidí construir una herramienta propia —y terminarla abriendo como proyecto público en [idankest.dev/empleos](/empleos)— donde cualquier desarrollador junior pueda filtrar ofertas reales y medir su encaje técnico sin regalar datos ni depender de APIs de pago.
+
+## Qué problema quería resolver
+
+La mayoría de buscadores están pensados para recorrer listados genéricos, no para responder preguntas concretas de un perfil junior:
+
+- ¿Qué porcentaje real de coincidencia tengo con esta oferta según mi *stack*?
+- ¿Puedo trabajar en remoto desde España aunque no tenga un nivel C1 de inglés?
+- ¿Qué tecnologías me faltan y cuáles de las que ya sé actúan como puente (por ejemplo, venir de **PHP y Symfony** frente a una vacante de **Drupal**, o de **Vue** frente a **React**)?
+- ¿A qué ofertas me he inscrito ya, cuándo lo hice y qué salario pedí?
+
+## Arquitectura local-first: PDF.js, JavaScript vanilla y cero backend
+
+Cuando planteé abrir el radar para que cualquiera desde LinkedIn pudiera probar su propio currículum, surgió una decisión técnica importante: **¿analizar el CV con una API de LLM en el servidor o resolverlo 100 % en el navegador del usuario?**
+
+Elegí la vía **100 % local en el cliente**:
+
+1. **Lectura de PDF bajo demanda**: si el visitante sube un archivo `.pdf`, la app importa `pdfjs-dist` dinámicamente solo en ese momento, extrae el texto página a página en memoria y nunca lo envía a ningún servidor. Si prefiere pegar el texto directamente, funciona igual al instante.
+2. **Normalización de *stack* y puentes tecnológicos**: el motor de análisis detecta más de sesenta tecnologías habituales en entornos web y backend, normaliza alias (`JS`/`JavaScript`, `Tailwind`/`Tailwind CSS`, `Nuxt`/`Vue`) y reconoce tecnologías transferibles para no penalizar injustamente a un perfil que viene de otro *framework*.
+3. **Persistencia completa en `localStorage`**: tanto el perfil analizado como el seguimiento de candidaturas (`Pendiente`, `Inscrito` con fecha automática, `Entrevista`, `Descartado` y notas breves) se guardan localmente, con exportación e importación en **JSON** para hacer copias entre dispositivos.
+4. **Coste 0 € y privacidad real**: aunque la herramienta reciba miles de visitas, no hay factura de tokens, latencia de red ni archivos de CV personales almacenados en bases de datos externas.
+
+## Consejos contextuales y diseño coherente
+
+Además de puntuar cada oferta sobre una rúbrica transparente (45 % *stack* técnico, 20 % rol, 20 % experiencia y 15 % modalidad/idioma), al abrir cualquier porcentaje se genera una pequeña guía práctica y un **borrador copiable** adaptado a las tecnologías del usuario y a la empresa concreta.
+
+En lo visual, mantuve exactamente el mismo lenguaje de mi portfolio en Astro: fondo obsidiana, tipografía editorial (**Instrument Serif**, **Manrope** y **JetBrains Mono**), bordes finos y modales accesibles nativos mediante `<dialog>`.
+
+Si estás buscando oportunidad en remoto en España (o presencial en Gran Canaria) y quieres probar cómo encaja tu perfil:
+
+- [Abrir el Radar de Empleos Junior + Analizador de CV](/empleos)
+
+Se aceptan sugerencias para ampliar portales, mejorar la detección de tecnologías puente o rescatar ofertas que no especifican años mínimos en su ficha.

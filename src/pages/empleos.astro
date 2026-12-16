@@ -1,0 +1,469 @@
+---
+export const prerender = true;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Empleos Dev Junior · Radar & Analizador de CV local · idankest.dev</title>
+  <meta name="description" content="Radar público de ofertas dev (0–3 años, junior y Carta a los Reyes) en España con analizador de CV 100 % local en el navegador, seguimiento en localStorage y consejos por oferta. Por Kilian Sánchez (idankest.dev).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%230a0a0c'/%3E%3Crect x='1' y='1' width='30' height='30' rx='1' fill='none' stroke='%232a2a32' stroke-width='1.5'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23c8ff00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://idankest.dev/empleos" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Empleos Dev Junior · Radar & Analizador de CV local · idankest.dev" />
+  <meta property="og:description" content="Radar público de ofertas dev (0–3 años, junior y Carta a los Reyes) en España con analizador de CV 100 % local en el navegador." />
+  <meta property="og:url" content="https://idankest.dev/empleos" />
+  <meta property="og:image" content="https://idankest.dev/og.png" />
+  <link rel="stylesheet" href="/empleos/styles.css" />
+</head>
+<body>
+  <a href="#ofertas" class="skip-link visually-hidden">Saltar a las ofertas</a>
+
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="container top-nav-inner">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="/">[ K.S ]</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-section">empleos</span>
+      </div>
+      <div class="top-nav-links">
+        <a href="/">01 Portfolio</a>
+        <a href="/blog">02 Blog</a>
+        <button type="button" id="btn-open-profile" class="btn-nav-action">03 Cómo puntúa</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-copy">
+        <p class="hero-eyebrow">01 / RADAR ABIERTO PARA JUNIORS · ESPAÑA</p>
+        <h1>Empleos <em>Dev Junior</em></h1>
+        <p class="header-subtitle">
+          Remoto en España y presencial en Gran Canaria · 0–3 años (Junior y «Carta a los Reyes») · InfoJobs, Tecnoempleo, LinkedIn, Manfred, Glassdoor e Indeed
+        </p>
+      </div>
+
+      <p class="header-summary" id="header-summary" aria-label="Resumen de ofertas visibles">
+        Cargando…
+      </p>
+    </div>
+
+    <div class="container">
+      <section class="cv-banner" id="cv-banner" aria-label="Tu perfil y analizador local de CV">
+        <div class="cv-banner-info">
+          <div class="cv-banner-status">
+            <span class="cv-mode-badge" id="cv-mode-badge">PERFIL DEMO</span>
+            <strong id="cv-active-label">Kilian Sánchez · Front-End &amp; Full-Stack + IA</strong>
+          </div>
+          <p class="cv-banner-sub" id="cv-banner-sub">
+            Sube tu CV en PDF o pega tu texto para recalcular el encaje real en tu navegador (100 % privado, guardado en <code>localStorage</code>).
+          </p>
+        </div>
+
+        <div class="cv-banner-actions">
+          <button type="button" id="btn-open-cv-modal" class="btn-acid">Analizar mi CV</button>
+          <button type="button" id="btn-use-demo-cv" class="btn-outline" hidden>Usar demo</button>
+          <button type="button" id="btn-clear-cv" class="btn-text" hidden>Borrar CV</button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main id="ofertas" tabindex="-1" class="container page-main">
+    <section class="command-bar" aria-label="Filtros y ordenación">
+      <form id="filters-form" class="filters-form" novalidate>
+        <!-- Fila 1: Búsqueda, ordenación y más filtros -->
+        <div class="command-row-top">
+          <div class="search-field">
+            <label for="search-input" class="visually-hidden">Buscar puesto, empresa o tecnología</label>
+            <svg aria-hidden="true" class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="Buscar por puesto, empresa, stack o tus notas…"
+              autocomplete="off"
+            >
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="command-actions">
+            <div class="sort-field">
+              <label for="sort-select" class="visually-hidden">Ordenar ofertas</label>
+              <select id="sort-select" class="sort-select">
+                <option value="match" selected>Mayor compatibilidad</option>
+                <option value="fit">Frontend primero</option>
+                <option value="salary-desc">Mayor salario</option>
+                <option value="salary-asc">Menor salario</option>
+                <option value="recent">Más recientes</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="btn-more-filters"
+              class="btn-drawer-toggle"
+              aria-expanded="false"
+              aria-controls="more-filters-drawer"
+            >
+              <span>Más filtros</span>
+              <span id="more-filters-badge" class="drawer-badge" hidden>0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fila 2: Área, Modalidad, Salario -->
+        <div class="command-row-controls">
+          <div class="control-clusters">
+            <fieldset class="control-cluster">
+              <legend class="visually-hidden">Área de desarrollo</legend>
+              <div class="segmented" role="radiogroup" aria-label="Área de desarrollo">
+                <label class="seg-item">
+                  <input type="radio" name="role" value="all" checked>
+                  <span>Todas</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="role" value="fullstack">
+                  <span>Frontend / Full-Stack</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="role" value="backend">
+                  <span>Backend</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="role" value="data">
+                  <span>Datos</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-cluster">
+              <legend class="visually-hidden">Modalidad y ubicación</legend>
+              <div class="segmented" role="radiogroup" aria-label="Modalidad y ubicación">
+                <label class="seg-item">
+                  <input type="radio" name="modality" value="all" checked>
+                  <span>Todas</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="modality" value="remoto">
+                  <span>Remoto</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="modality" value="presencial">
+                  <span>Gran Canaria</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="salary-controls">
+            <label class="switch-inline" for="toggle-salary-only">
+              <input type="checkbox" id="toggle-salary-only" switch>
+              <span>Solo con salario</span>
+            </label>
+
+            <div class="range-inline">
+              <label for="min-salary-range" class="range-inline-label">Mín.</label>
+              <input
+                type="range"
+                id="min-salary-range"
+                min="0"
+                max="50000"
+                step="1000"
+                value="0"
+              >
+              <output for="min-salary-range" id="min-salary-output" class="range-inline-output">0 €</output>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 3: Stack tecnológico -->
+        <div class="stack-row">
+          <span class="stack-row-label" id="stack-group-label">Stack</span>
+          <div id="stack-chips" class="stack-strip" role="group" aria-labelledby="stack-group-label"></div>
+          <button type="button" id="btn-clear-stack" class="btn-text" hidden>Limpiar</button>
+        </div>
+
+        <!-- Cajón desplegable: Compatibilidad, Portal, Experiencia, Idioma, Seguimiento y Respaldo -->
+        <div id="more-filters-drawer" class="more-drawer" hidden>
+          <fieldset class="drawer-group">
+            <legend class="drawer-label">Compatibilidad</legend>
+            <div class="segmented" role="radiogroup" aria-label="Nivel de compatibilidad">
+              <label class="seg-item">
+                <input type="radio" name="compatibility" value="all" checked>
+                <span>Todas</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="compatibility" value="alta">
+                <span>Alta ≥ 70%</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="compatibility" value="media">
+                <span>Media+ ≥ 50%</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="drawer-group">
+            <legend class="drawer-label">Portal</legend>
+            <div id="portal-checks" class="check-row"></div>
+          </fieldset>
+
+          <fieldset class="drawer-group">
+            <legend class="drawer-label">Experiencia (0–3 años)</legend>
+            <div class="segmented" role="radiogroup" aria-label="Experiencia">
+              <label class="seg-item">
+                <input type="radio" name="experience" value="all" checked>
+                <span>Todas</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="experience" value="sin-experiencia">
+                <span>0–1 año</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="experience" value="1-ano">
+                <span>1–2 años</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="experience" value="carta-reyes">
+                <span>Carta a los Reyes (2–3 años)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="drawer-group">
+            <legend class="drawer-label">Seguimiento</legend>
+            <div class="segmented" role="radiogroup" aria-label="Estado de seguimiento">
+              <label class="seg-item">
+                <input type="radio" name="tracking" value="all" checked>
+                <span>Todas</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="tracking" value="active">
+                <span>En seguimiento (<span id="tracked-count-num">0</span>)</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="tracking" value="pending">
+                <span>Sin aplicar</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="tracking" value="descartado">
+                <span>Descartadas</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="drawer-group drawer-group--switches">
+            <label class="switch-inline" for="toggle-no-english">
+              <input type="checkbox" id="toggle-no-english" switch>
+              <span>Sin inglés alto</span>
+            </label>
+
+            <label class="switch-inline" for="toggle-saved-only">
+              <input type="checkbox" id="toggle-saved-only" switch>
+              <span>Solo guardadas (<span id="saved-count-num">0</span>)</span>
+            </label>
+          </div>
+
+          <div class="drawer-group drawer-group--backup">
+            <span class="drawer-label">Respaldo</span>
+            <button type="button" id="btn-export-tracker" class="btn-outline btn-xs">Exportar JSON</button>
+            <button type="button" id="btn-import-tracker" class="btn-outline btn-xs">Importar JSON</button>
+            <input type="file" id="import-tracker-file" accept="application/json,.json" hidden>
+            <span id="backup-feedback" class="backup-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="results-bar">
+      <div class="results-bar-left">
+        <p id="results-count" class="results-count" aria-live="polite">Cargando ofertas…</p>
+        <div id="active-filters-bar" class="active-chips" hidden></div>
+      </div>
+      <button type="button" id="btn-reset-all" class="btn-text" hidden>Restablecer filtros</button>
+    </div>
+
+    <section aria-label="Listado de ofertas">
+      <div id="jobs-list" class="jobs-list"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h2 id="empty-title">No hay ofertas con estos filtros</h2>
+        <p id="empty-desc">Prueba ajustando el salario mínimo, el stack o activando ofertas sin salario publicado.</p>
+        <div class="empty-actions">
+          <button type="button" id="btn-empty-include-nosalary" class="btn-solid" hidden>
+            Mostrar ofertas sin salario publicado
+          </button>
+          <button type="button" id="btn-empty-reset" class="btn-outline">
+            Restablecer filtros
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Construido por <a href="/">Kilian Sánchez</a> (<a href="/blog">blog</a>) ·
+        Datos verificados el 15 de diciembre de 2026 en InfoJobs, Tecnoempleo, LinkedIn, Manfred, Glassdoor e Indeed.
+        Tu CV y tu seguimiento se procesan 100 % en local dentro de tu navegador.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal del analizador de CV local -->
+  <dialog id="cv-dialog" class="profile-dialog cv-dialog" aria-labelledby="cv-dialog-title">
+    <form id="cv-form" class="dialog-inner" method="dialog">
+      <header class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">02 / ANALIZADOR DE CV LOCAL</p>
+          <h2 id="cv-dialog-title">Calcula tu encaje <em>en tu navegador</em></h2>
+          <p class="dialog-subtitle">Privado, instantáneo y sin servidores: tus datos no salen de este dispositivo.</p>
+        </div>
+        <button type="button" id="btn-close-cv-modal" class="btn-dialog-close" aria-label="Cerrar analizador de CV">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="dialog-section">
+        <label for="cv-pdf-input" class="cv-dropzone" id="cv-dropzone">
+          <input type="file" id="cv-pdf-input" accept="application/pdf,.pdf,.txt,.md">
+          <span class="cv-dropzone-title">Arrastra tu CV en PDF o haz clic para seleccionarlo</span>
+          <span class="cv-dropzone-sub">También acepta archivos <code>.txt</code> / <code>.md</code></span>
+        </label>
+        <p class="cv-parse-status" id="cv-parse-status" aria-live="polite"></p>
+      </div>
+
+      <div class="dialog-section">
+        <div class="cv-label-row">
+          <label for="cv-text-input" class="cv-field-label">O pega el texto de tu CV / resumen técnico</label>
+          <button type="button" id="btn-parse-cv-text" class="btn-text">Detectar del texto</button>
+        </div>
+        <textarea
+          id="cv-text-input"
+          class="cv-textarea"
+          rows="4"
+          placeholder="Ej. Desarrollador Front-End junior con Vue, Tailwind CSS, TypeScript, Node.js, Git y SQL..."
+        ></textarea>
+      </div>
+
+      <div class="cv-grid-fields">
+        <div class="cv-field">
+          <label for="cv-label-input" class="cv-field-label">Nombre o etiqueta (opcional)</label>
+          <input type="text" id="cv-label-input" class="cv-input" maxlength="48" placeholder="Ej. Laura · Frontend Vue">
+        </div>
+
+        <div class="cv-field">
+          <label for="cv-role-select" class="cv-field-label">Enfoque principal</label>
+          <select id="cv-role-select" class="cv-select">
+            <option value="fullstack">Full-Stack / Web</option>
+            <option value="frontend">Front-End</option>
+            <option value="backend">Back-End</option>
+            <option value="data">Datos / Python</option>
+          </select>
+        </div>
+
+        <div class="cv-field">
+          <label for="cv-exp-select" class="cv-field-label">Experiencia en desarrollo</label>
+          <select id="cv-exp-select" class="cv-select">
+            <option value="sin-experiencia">0 – 11 meses / Bootcamp / DAW</option>
+            <option value="1-ano">1 año – 1,5 años</option>
+            <option value="2-mas">~2 años</option>
+          </select>
+        </div>
+
+        <div class="cv-field">
+          <label for="cv-english-select" class="cv-field-label">Nivel de inglés</label>
+          <select id="cv-english-select" class="cv-select">
+            <option value="none">Básico / lectura técnica</option>
+            <option value="b1">B1 intermedio</option>
+            <option value="high">B2 / C1 fluido</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dialog-section">
+        <label class="check-item">
+          <input type="checkbox" id="cv-gc-check">
+          <span>Resido o puedo trabajar presencialmente en Gran Canaria</span>
+        </label>
+      </div>
+
+      <div class="dialog-section">
+        <label for="cv-skills-input" class="cv-field-label">Tecnologías detectadas (puedes añadir o quitar separadas por coma)</label>
+        <input
+          type="text"
+          id="cv-skills-input"
+          class="cv-input cv-input--mono"
+          placeholder="Vue, Tailwind CSS, TypeScript, JavaScript, Node.js, Git, SQL"
+        >
+        <ul id="cv-skills-preview" class="dialog-skills" aria-live="polite"></ul>
+      </div>
+
+      <footer class="dialog-footer dialog-footer--spread">
+        <div class="dialog-footer-left">
+          <button type="button" id="btn-dialog-load-demo" class="btn-outline">Cargar demo</button>
+          <button type="button" id="btn-dialog-clear-cv" class="btn-text">Borrar CV</button>
+        </div>
+        <button type="submit" id="btn-save-cv" class="btn-acid">Guardar y recalcular</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal nativo del perfil base / rúbrica -->
+  <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-dialog-title">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">03 / CRITERIO DE COMPATIBILIDAD</p>
+          <h2 id="profile-dialog-title">Perfil activo en el ranking</h2>
+          <p class="dialog-subtitle" id="profile-dialog-role"></p>
+        </div>
+        <button type="button" id="btn-close-profile" class="btn-dialog-close" aria-label="Cerrar criterio de compatibilidad">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="dialog-section">
+        <h3>Resumen y origen del perfil</h3>
+        <p id="profile-dialog-exp"></p>
+      </div>
+
+      <div class="dialog-section">
+        <h3>Ponderación de la puntuación (0–100%)</h3>
+        <ul id="profile-dialog-rubric" class="rubric-list"></ul>
+      </div>
+
+      <div class="dialog-section">
+        <h3>Tecnologías activas en el radar</h3>
+        <ul id="profile-dialog-skills" class="dialog-skills"></ul>
+      </div>
+
+      <footer class="dialog-footer">
+        <a href="/" class="btn-outline">Abrir portfolio</a>
+        <a href="/cv" class="btn-solid">Ver CV demo</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <script is:inline src="/empleos/jobs-data.js"></script>
+  <script is:inline src="/empleos/cv-engine.js"></script>
+  <script is:inline src="/empleos/app.js"></script>
+</body>
+</html>
