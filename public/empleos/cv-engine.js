@@ -241,12 +241,24 @@
 
   function inferDisplayLabel(text, meta) {
     if (meta && meta.fileName) {
-      return meta.fileName.replace(/\.(pdf|txt|md)$/i, "").replace(/[_-]+/g, " ").trim().slice(0, 42);
+      return meta.fileName
+        .replace(/\.(pdf|txt|md)$/i, "")
+        .replace(/\b(?:cv|curriculum|vitae|resume)\b/gi, "")
+        .replace(/[_-]+/g, " ")
+        .trim()
+        .slice(0, 42) || "Tu CV";
     }
+    const skipHeadings = /^(?:curr[ií]culum(?:\s+vitae)?|cv|resume|resumen|perfil(?:\s+profesional)?|contacto|sobre\s+m[ií]|about\s+me|experiencia(?:\s+laboral)?|educaci[oó]n|formaci[oó]n|habilidades|tecnolog[ií]as|skills|idiomas|proyectos)$/i;
     const lines = String(text || "")
       .split(/\r?\n/)
       .map((l) => l.trim())
-      .filter((l) => l.length >= 3 && l.length <= 48 && !/@|http|tel:|www\.|\d{5}/.test(l));
+      .filter(
+        (l) =>
+          l.length >= 3 &&
+          l.length <= 44 &&
+          !skipHeadings.test(l) &&
+          !/@|http|tel:|www\.|\d{4,}/.test(l)
+      );
     return lines[0] || "CV cargado en navegador";
   }
 
@@ -489,6 +501,67 @@
     return { score, tier, strengths, gaps, guide };
   }
 
+  const UNLOCK_EXCLUDE = new Set([
+    "COBOL",
+    "DB2",
+    "CICS",
+    "JCL",
+    "Murex",
+    "SAP ABAP",
+    "ADA",
+    "CELLS",
+    "APX/ASO",
+    "Adobe Campaign",
+    "Reporting",
+  ]);
+
+  function buildProfileSummary(jobs, profile) {
+    const list = Array.isArray(jobs) ? jobs : [];
+    const activeSkills = normalizeSkillsList(profile?.knownSkills || []);
+    const activeLower = new Set(activeSkills.map((s) => s.toLowerCase()));
+
+    let highMatchCount = 0;
+    let noHighEnglishHighCount = 0;
+    let topMatch = null;
+    const missingDemand = new Map();
+
+    for (const job of list) {
+      const ev = evaluateJob(job, profile);
+      if (ev.score >= 70) {
+        highMatchCount += 1;
+        if (job.englishRequirement !== "high") noHighEnglishHighCount += 1;
+      }
+      if (!topMatch || ev.score > topMatch.score) {
+        topMatch = {
+          id: job.id,
+          title: job.title,
+          company: job.company,
+          score: ev.score,
+          portal: job.portal,
+        };
+      }
+      for (const tech of job.stack || []) {
+        if (UNLOCK_EXCLUDE.has(tech) || activeLower.has(tech.toLowerCase())) continue;
+        missingDemand.set(tech, (missingDemand.get(tech) || 0) + 1);
+      }
+    }
+
+    const unlockSkills = [...missingDemand.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"))
+      .slice(0, 3)
+      .map(([skill, count]) => ({ skill, count }));
+
+    return {
+      displayName: profile?.label || "tu perfil",
+      totalJobs: list.length,
+      highMatchCount,
+      noHighEnglishHighCount,
+      topMatch,
+      topSkills: activeSkills.slice(0, 6),
+      unlockSkills,
+    };
+  }
+
   window.CVEngine = {
     SKILL_DICTIONARY,
     normalizeSkillsList,
@@ -496,5 +569,6 @@
     parseCvText,
     extractTextFromPdf,
     evaluateJob,
+    buildProfileSummary,
   };
 })();

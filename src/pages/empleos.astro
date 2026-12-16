@@ -323,104 +323,190 @@ export const prerender = true;
 
   <!-- Modal del analizador de CV local -->
   <dialog id="cv-dialog" class="profile-dialog cv-dialog" aria-labelledby="cv-dialog-title">
-    <form id="cv-form" class="dialog-inner" method="dialog">
-      <header class="dialog-header">
-        <div>
-          <p class="dialog-eyebrow">02 / ANALIZADOR DE CV LOCAL</p>
-          <h2 id="cv-dialog-title">Calcula tu encaje <em>en tu navegador</em></h2>
-          <p class="dialog-subtitle">Privado, instantáneo y sin servidores: tus datos no salen de este dispositivo.</p>
-        </div>
-        <button type="button" id="btn-close-cv-modal" class="btn-dialog-close" aria-label="Cerrar analizador de CV">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </header>
+    <div class="dialog-inner">
+      <form id="cv-form" class="cv-step" method="dialog">
+        <header class="dialog-header">
+          <div>
+            <p class="dialog-eyebrow">02 / ANALIZADOR DE CV LOCAL</p>
+            <h2 id="cv-dialog-title">Calcula tu encaje <em>en tu navegador</em></h2>
+            <p class="dialog-subtitle">Privado, instantáneo y sin servidores: tus datos no salen de este dispositivo.</p>
+          </div>
+          <button type="button" id="btn-close-cv-modal" class="btn-dialog-close" aria-label="Cerrar analizador de CV">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </header>
 
-      <div class="dialog-section">
-        <label for="cv-pdf-input" class="cv-dropzone" id="cv-dropzone">
-          <input type="file" id="cv-pdf-input" accept="application/pdf,.pdf,.txt,.md">
-          <span class="cv-dropzone-title">Arrastra tu CV en PDF o haz clic para seleccionarlo</span>
-          <span class="cv-dropzone-sub">También acepta archivos <code>.txt</code> / <code>.md</code></span>
-        </label>
-        <p class="cv-parse-status" id="cv-parse-status" aria-live="polite"></p>
+        <div class="dialog-section">
+          <label for="cv-pdf-input" class="cv-dropzone" id="cv-dropzone">
+            <input type="file" id="cv-pdf-input" accept="application/pdf,.pdf,.txt,.md">
+            <span class="cv-dropzone-title">Arrastra tu CV en PDF o haz clic para seleccionarlo</span>
+            <span class="cv-dropzone-sub">También acepta archivos <code>.txt</code> / <code>.md</code></span>
+          </label>
+          <p class="cv-parse-status" id="cv-parse-status" aria-live="polite"></p>
+        </div>
+
+        <div class="dialog-section">
+          <div class="cv-label-row">
+            <label for="cv-text-input" class="cv-field-label">O pega el texto de tu CV / resumen técnico</label>
+            <button type="button" id="btn-parse-cv-text" class="btn-text">Detectar del texto</button>
+          </div>
+          <textarea
+            id="cv-text-input"
+            class="cv-textarea"
+            rows="4"
+            placeholder="Ej. Laura Gómez&#10;Desarrolladora Front-End junior con Vue, Tailwind CSS, TypeScript, Node.js, Git y SQL..."
+          ></textarea>
+        </div>
+
+        <div class="cv-grid-fields">
+          <div class="cv-field">
+            <label for="cv-label-input" class="cv-field-label">Nombre o etiqueta (opcional)</label>
+            <input type="text" id="cv-label-input" class="cv-input" maxlength="48" placeholder="Ej. Laura Gómez · Frontend Vue">
+          </div>
+
+          <div class="cv-field">
+            <label for="cv-role-select" class="cv-field-label">Enfoque principal</label>
+            <select id="cv-role-select" class="cv-select">
+              <option value="fullstack">Full-Stack / Web</option>
+              <option value="frontend">Front-End</option>
+              <option value="backend">Back-End</option>
+              <option value="data">Datos / Python</option>
+            </select>
+          </div>
+
+          <div class="cv-field">
+            <label for="cv-exp-select" class="cv-field-label">Experiencia en desarrollo</label>
+            <select id="cv-exp-select" class="cv-select">
+              <option value="sin-experiencia">0 – 11 meses / Bootcamp / DAW</option>
+              <option value="1-ano">1 año – 1,5 años</option>
+              <option value="2-mas">~2 años</option>
+            </select>
+          </div>
+
+          <div class="cv-field">
+            <label for="cv-english-select" class="cv-field-label">Nivel de inglés</label>
+            <select id="cv-english-select" class="cv-select">
+              <option value="none">Básico / lectura técnica</option>
+              <option value="b1">B1 intermedio</option>
+              <option value="high">B2 / C1 fluido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dialog-section">
+          <label class="check-item">
+            <input type="checkbox" id="cv-gc-check">
+            <span>Resido o puedo trabajar presencialmente en Gran Canaria</span>
+          </label>
+        </div>
+
+        <div class="dialog-section">
+          <label for="cv-skills-input" class="cv-field-label">Tecnologías detectadas (puedes añadir o quitar separadas por coma)</label>
+          <input
+            type="text"
+            id="cv-skills-input"
+            class="cv-input cv-input--mono"
+            placeholder="Vue, Tailwind CSS, TypeScript, JavaScript, Node.js, Git, SQL"
+          >
+          <ul id="cv-skills-preview" class="dialog-skills" aria-live="polite"></ul>
+        </div>
+
+        <footer class="dialog-footer dialog-footer--spread">
+          <div class="dialog-footer-left">
+            <button type="button" id="btn-dialog-load-demo" class="btn-outline">Cargar demo</button>
+            <button type="button" id="btn-dialog-clear-cv" class="btn-text">Borrar CV</button>
+          </div>
+          <button type="submit" id="btn-save-cv" class="btn-acid">Analizar y calcular →</button>
+        </footer>
+      </form>
+
+      <!-- Paso 2: Escaneo visual por pasos + diagnóstico final -->
+      <div id="cv-step-result" class="cv-step cv-step--result" hidden>
+        <header class="dialog-header">
+          <div>
+            <p class="dialog-eyebrow">02 / DIAGNÓSTICO LOCAL</p>
+            <h2 id="cv-scan-title">Analizando tu perfil…</h2>
+            <p class="dialog-subtitle" id="cv-scan-subtitle">Extrayendo experiencia, stack y compatibilidad con las ofertas.</p>
+          </div>
+          <button type="button" id="btn-close-cv-modal-result" class="btn-dialog-close" aria-label="Cerrar diagnóstico">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="cv-scan-panel">
+          <div
+            class="cv-scan-bar"
+            id="cv-scan-bar"
+            role="progressbar"
+            aria-label="Progreso del análisis de CV"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="cv-scan-fill" id="cv-scan-fill"></div>
+          </div>
+
+          <ol class="cv-scan-steps" id="cv-scan-steps">
+            <li class="cv-scan-step" data-scan-step="1">
+              <span class="cv-scan-dot" aria-hidden="true"></span>
+              <div class="cv-scan-step-body">
+                <strong>Leyendo perfil y experiencia</strong>
+                <span class="cv-scan-detail" id="cv-step1-detail">Pendiente…</span>
+              </div>
+            </li>
+            <li class="cv-scan-step" data-scan-step="2">
+              <span class="cv-scan-dot" aria-hidden="true"></span>
+              <div class="cv-scan-step-body">
+                <strong>Detectando stack y tecnologías puente</strong>
+                <span class="cv-scan-detail" id="cv-step2-detail">Pendiente…</span>
+              </div>
+            </li>
+            <li class="cv-scan-step" data-scan-step="3">
+              <span class="cv-scan-dot" aria-hidden="true"></span>
+              <div class="cv-scan-step-body">
+                <strong>Calculando compatibilidad con las ofertas</strong>
+                <span class="cv-scan-detail" id="cv-step3-detail">Pendiente…</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <section id="cv-result-card" class="cv-result-card" hidden aria-live="polite">
+          <h3 class="cv-result-heading">Esta es tu compatibilidad, <em id="cv-result-name"></em></h3>
+          <p class="cv-result-copy" id="cv-result-copy"></p>
+          <ul class="dialog-skills" id="cv-result-skills"></ul>
+
+          <div class="cv-result-metrics">
+            <div class="cv-metric-box">
+              <span class="cv-metric-label">Encaje alto (≥ 70%)</span>
+              <strong class="cv-metric-value cv-metric-value--accent" id="cv-metric-high">0</strong>
+            </div>
+            <div class="cv-metric-box">
+              <span class="cv-metric-label">Mejor coincidencia</span>
+              <strong class="cv-metric-value" id="cv-metric-top">—</strong>
+              <span class="cv-metric-sub" id="cv-metric-top-sub"></span>
+            </div>
+            <div class="cv-metric-box">
+              <span class="cv-metric-label">Encaje alto sin inglés C1</span>
+              <strong class="cv-metric-value" id="cv-metric-es">0</strong>
+            </div>
+          </div>
+
+          <p class="cv-result-unlock" id="cv-result-unlock"></p>
+        </section>
+
+        <footer class="dialog-footer dialog-footer--spread">
+          <button type="button" id="btn-cv-back-edit" class="btn-outline">← Editar perfil</button>
+          <button type="button" id="btn-cv-apply-close" class="btn-acid" disabled>Ver mis ofertas ordenadas →</button>
+        </footer>
       </div>
-
-      <div class="dialog-section">
-        <div class="cv-label-row">
-          <label for="cv-text-input" class="cv-field-label">O pega el texto de tu CV / resumen técnico</label>
-          <button type="button" id="btn-parse-cv-text" class="btn-text">Detectar del texto</button>
-        </div>
-        <textarea
-          id="cv-text-input"
-          class="cv-textarea"
-          rows="4"
-          placeholder="Ej. Desarrollador Front-End junior con Vue, Tailwind CSS, TypeScript, Node.js, Git y SQL..."
-        ></textarea>
-      </div>
-
-      <div class="cv-grid-fields">
-        <div class="cv-field">
-          <label for="cv-label-input" class="cv-field-label">Nombre o etiqueta (opcional)</label>
-          <input type="text" id="cv-label-input" class="cv-input" maxlength="48" placeholder="Ej. Laura · Frontend Vue">
-        </div>
-
-        <div class="cv-field">
-          <label for="cv-role-select" class="cv-field-label">Enfoque principal</label>
-          <select id="cv-role-select" class="cv-select">
-            <option value="fullstack">Full-Stack / Web</option>
-            <option value="frontend">Front-End</option>
-            <option value="backend">Back-End</option>
-            <option value="data">Datos / Python</option>
-          </select>
-        </div>
-
-        <div class="cv-field">
-          <label for="cv-exp-select" class="cv-field-label">Experiencia en desarrollo</label>
-          <select id="cv-exp-select" class="cv-select">
-            <option value="sin-experiencia">0 – 11 meses / Bootcamp / DAW</option>
-            <option value="1-ano">1 año – 1,5 años</option>
-            <option value="2-mas">~2 años</option>
-          </select>
-        </div>
-
-        <div class="cv-field">
-          <label for="cv-english-select" class="cv-field-label">Nivel de inglés</label>
-          <select id="cv-english-select" class="cv-select">
-            <option value="none">Básico / lectura técnica</option>
-            <option value="b1">B1 intermedio</option>
-            <option value="high">B2 / C1 fluido</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="dialog-section">
-        <label class="check-item">
-          <input type="checkbox" id="cv-gc-check">
-          <span>Resido o puedo trabajar presencialmente en Gran Canaria</span>
-        </label>
-      </div>
-
-      <div class="dialog-section">
-        <label for="cv-skills-input" class="cv-field-label">Tecnologías detectadas (puedes añadir o quitar separadas por coma)</label>
-        <input
-          type="text"
-          id="cv-skills-input"
-          class="cv-input cv-input--mono"
-          placeholder="Vue, Tailwind CSS, TypeScript, JavaScript, Node.js, Git, SQL"
-        >
-        <ul id="cv-skills-preview" class="dialog-skills" aria-live="polite"></ul>
-      </div>
-
-      <footer class="dialog-footer dialog-footer--spread">
-        <div class="dialog-footer-left">
-          <button type="button" id="btn-dialog-load-demo" class="btn-outline">Cargar demo</button>
-          <button type="button" id="btn-dialog-clear-cv" class="btn-text">Borrar CV</button>
-        </div>
-        <button type="submit" id="btn-save-cv" class="btn-acid">Guardar y recalcular</button>
-      </footer>
-    </form>
+    </div>
   </dialog>
 
   <!-- Modal nativo del perfil base / rúbrica -->
@@ -462,6 +548,7 @@ export const prerender = true;
     </div>
   </dialog>
 
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script is:inline src="/empleos/jobs-data.js"></script>
   <script is:inline src="/empleos/cv-engine.js"></script>
   <script is:inline src="/empleos/app.js"></script>

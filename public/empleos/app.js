@@ -204,6 +204,32 @@
   const btnDialogLoadDemo = document.getElementById("btn-dialog-load-demo");
   const btnDialogClearCv = document.getElementById("btn-dialog-clear-cv");
 
+  const cvStepForm = document.getElementById("cv-form");
+  const cvStepResult = document.getElementById("cv-step-result");
+  const btnCloseCvModalResult = document.getElementById("btn-close-cv-modal-result");
+  const cvScanTitle = document.getElementById("cv-scan-title");
+  const cvScanSubtitle = document.getElementById("cv-scan-subtitle");
+  const cvScanBar = document.getElementById("cv-scan-bar");
+  const cvScanFill = document.getElementById("cv-scan-fill");
+  const cvScanSteps = document.getElementById("cv-scan-steps");
+  const cvStep1Detail = document.getElementById("cv-step1-detail");
+  const cvStep2Detail = document.getElementById("cv-step2-detail");
+  const cvStep3Detail = document.getElementById("cv-step3-detail");
+  const cvResultCard = document.getElementById("cv-result-card");
+  const cvResultName = document.getElementById("cv-result-name");
+  const cvResultCopy = document.getElementById("cv-result-copy");
+  const cvResultSkills = document.getElementById("cv-result-skills");
+  const cvMetricHigh = document.getElementById("cv-metric-high");
+  const cvMetricTop = document.getElementById("cv-metric-top");
+  const cvMetricTopSub = document.getElementById("cv-metric-top-sub");
+  const cvMetricEs = document.getElementById("cv-metric-es");
+  const cvResultUnlock = document.getElementById("cv-result-unlock");
+  const btnCvBackEdit = document.getElementById("btn-cv-back-edit");
+  const btnCvApplyClose = document.getElementById("btn-cv-apply-close");
+
+  let scanTimers = [];
+  let activeScanTl = null;
+
   // Profile dialog references
   const btnOpenProfile = document.getElementById("btn-open-profile");
   const btnCloseProfile = document.getElementById("btn-close-profile");
@@ -351,12 +377,15 @@
     const isCustom = !activeProfile.isDemo;
     cvBanner.classList.toggle("cv-banner--custom", isCustom);
     cvModeBadge.textContent = isCustom ? "TU CV LOCAL" : "PERFIL DEMO";
-    cvActiveLabel.textContent = isCustom
-      ? `${activeProfile.label} · ${(activeProfile.knownSkills || []).length} skills`
-      : activeProfile.label;
-    cvBannerSub.innerHTML = isCustom
-      ? "Compatibilidad recalculada con tu CV guardado en <code>localStorage</code>. Haz clic en cualquier porcentaje para ver consejos y borrador."
-      : "Sube tu CV en PDF o pega tu texto para recalcular el encaje real en tu navegador (100 % privado, guardado en <code>localStorage</code>).";
+    if (isCustom) {
+      const highCount = JOBS.filter((j) => getJobEval(j).score >= 70).length;
+      cvActiveLabel.textContent = `Esta es tu compatibilidad, ${activeProfile.label}`;
+      cvBannerSub.innerHTML = `${(activeProfile.knownSkills || []).length} tecnologías detectadas · <strong>${highCount} ofertas con encaje alto</strong> · guardado en <code>localStorage</code>. Haz clic en cualquier % para ver guía y borrador.`;
+    } else {
+      cvActiveLabel.textContent = activeProfile.label;
+      cvBannerSub.innerHTML =
+        "Sube tu CV en PDF o pega tu texto para recalcular el encaje real en tu navegador (100 % privado, guardado en <code>localStorage</code>).";
+    }
     btnOpenCvModal.textContent = isCustom ? "Editar mi CV" : "Analizar mi CV";
     btnUseDemoCv.hidden = !isCustom;
     btnClearCv.hidden = !savedUserCv;
@@ -1045,8 +1074,257 @@
     }
   }
 
+  function clearScanTimers() {
+    while (scanTimers.length > 0) {
+      clearTimeout(scanTimers.pop());
+    }
+    if (activeScanTl) {
+      activeScanTl.kill();
+      activeScanTl = null;
+    }
+  }
+
+  function showCvFormStep() {
+    clearScanTimers();
+    if (cvStepForm) cvStepForm.hidden = false;
+    if (cvStepResult) cvStepResult.hidden = true;
+  }
+
+  function setScanProgress(pct, activeStep) {
+    if (cvScanBar) cvScanBar.setAttribute("aria-valuenow", String(pct));
+    if (cvScanFill) cvScanFill.style.width = `${pct}%`;
+    if (!cvScanSteps) return;
+    cvScanSteps.querySelectorAll(".cv-scan-step").forEach((li) => {
+      const n = Number(li.dataset.scanStep);
+      li.classList.toggle("is-done", n < activeStep || pct === 100);
+      li.classList.toggle("is-active", n === activeStep && pct < 100);
+    });
+  }
+
+  function setActiveScanStep(activeStep, pct) {
+    if (cvScanBar && typeof pct === "number") {
+      cvScanBar.setAttribute("aria-valuenow", String(pct));
+    }
+    if (!cvScanSteps) return;
+    cvScanSteps.querySelectorAll(".cv-scan-step").forEach((li) => {
+      const n = Number(li.dataset.scanStep);
+      li.classList.toggle("is-done", n < activeStep || pct === 100);
+      li.classList.toggle("is-active", n === activeStep && pct < 100);
+    });
+  }
+
+  function populateDiagnosticCard(profile, summary) {
+    if (cvScanTitle) cvScanTitle.textContent = "Diagnóstico completado";
+    if (cvScanSubtitle) {
+      cvScanSubtitle.textContent = "Compatibilidad recalculada localmente sin enviar tu CV a servidores.";
+    }
+    if (cvResultName) cvResultName.textContent = summary.displayName;
+
+    const skillsSummary =
+      summary.topSkills.length > 0
+        ? summary.topSkills.join(", ")
+        : "tu perfil base seleccionado";
+    if (cvResultCopy) {
+      cvResultCopy.textContent = `Veo que tienes experiencia con ${skillsSummary}. Ya he actualizado tu porcentaje de encaje frente a las ${summary.totalJobs} ofertas del radar.`;
+    }
+    if (cvResultSkills) {
+      cvResultSkills.innerHTML = (profile.knownSkills || [])
+        .map((s) => `<li>${escapeHtml(s)}</li>`)
+        .join("");
+    }
+    if (cvMetricHigh) cvMetricHigh.textContent = `${summary.highMatchCount} de ${summary.totalJobs}`;
+    if (cvMetricTop) cvMetricTop.textContent = summary.topMatch ? `${summary.topMatch.score}%` : "—";
+    if (cvMetricTopSub) {
+      cvMetricTopSub.textContent = summary.topMatch
+        ? `${summary.topMatch.company} · ${summary.topMatch.title}`
+        : "";
+    }
+    if (cvMetricEs) cvMetricEs.textContent = String(summary.noHighEnglishHighCount);
+
+    if (cvResultUnlock) {
+      if (summary.unlockSkills.length > 0) {
+        const unlocks = summary.unlockSkills
+          .map((u) => `${u.skill} (+${u.count} ofertas)`)
+          .join(" · ");
+        cvResultUnlock.textContent = `Para ampliar aún más tu radar: ${unlocks}.`;
+        cvResultUnlock.hidden = false;
+      } else {
+        cvResultUnlock.hidden = true;
+      }
+    }
+
+    if (cvResultCard) cvResultCard.hidden = false;
+    if (btnCvApplyClose) btnCvApplyClose.disabled = false;
+  }
+
+  function startCvDiagnosticSequence(profile) {
+    if (!CVEngine || !cvStepResult) {
+      cvDialog?.close();
+      return;
+    }
+    clearScanTimers();
+    const summary = CVEngine.buildProfileSummary(JOBS, profile);
+
+    if (cvStepForm) cvStepForm.hidden = true;
+    cvStepResult.hidden = false;
+    if (cvResultCard) cvResultCard.hidden = true;
+    if (btnCvApplyClose) btnCvApplyClose.disabled = true;
+    if (cvScanTitle) cvScanTitle.textContent = `Analizando el perfil de ${summary.displayName}…`;
+    if (cvScanSubtitle) {
+      cvScanSubtitle.textContent = "Extrayendo experiencia, stack y compatibilidad con las ofertas.";
+    }
+    if (cvStep1Detail) cvStep1Detail.textContent = "Leyendo encabezado, enfoque y experiencia…";
+    if (cvStep2Detail) cvStep2Detail.textContent = "En cola…";
+    if (cvStep3Detail) cvStep3Detail.textContent = "En cola…";
+    setScanProgress(15, 1);
+
+    const skillText =
+      summary.topSkills.length > 0
+        ? `Veo experiencia en ${summary.topSkills.slice(0, 4).join(", ")}${profile.knownSkills.length > 4 ? ` (+${profile.knownSkills.length - 4})` : ""}`
+        : `${profile.knownSkills.length} tecnologías seleccionadas`;
+
+    const finish = () => {
+      setScanProgress(100, 4);
+      if (cvStep1Detail) cvStep1Detail.textContent = `Perfil identificado: ${summary.displayName}`;
+      if (cvStep2Detail) cvStep2Detail.textContent = skillText;
+      if (cvStep3Detail) {
+        cvStep3Detail.textContent = `${summary.highMatchCount} de ${summary.totalJobs} ofertas con encaje alto (≥ 70%)`;
+      }
+      populateDiagnosticCard(profile, summary);
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+
+    const gsap = window.gsap;
+    if (gsap && cvScanFill) {
+      gsap.set(cvScanFill, { transition: "none", width: "10%" });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      activeScanTl = tl;
+
+      tl.to(cvScanFill, {
+        width: "36%",
+        duration: 0.45,
+        onStart: () => setActiveScanStep(1, 36),
+      })
+        .call(() => {
+          setActiveScanStep(2, 36);
+          if (cvStep1Detail) cvStep1Detail.textContent = `Perfil identificado: ${summary.displayName}`;
+          if (cvStep2Detail) cvStep2Detail.textContent = "Buscando coincidencias y tecnologías puente…";
+        })
+        .to(cvScanFill, {
+          width: "74%",
+          duration: 0.55,
+          onUpdate: () => {
+            if (cvScanBar) cvScanBar.setAttribute("aria-valuenow", String(Math.round(tl.progress() * 100)));
+          },
+        })
+        .call(() => {
+          setActiveScanStep(3, 74);
+          if (cvStep2Detail) cvStep2Detail.textContent = skillText;
+          if (cvStep3Detail) {
+            cvStep3Detail.textContent = `Evaluando ${summary.totalJobs} ofertas reales del radar…`;
+          }
+        })
+        .to(cvScanFill, {
+          width: "100%",
+          duration: 0.5,
+          ease: "expo.out",
+        })
+        .call(() => {
+          setActiveScanStep(4, 100);
+          if (cvStep3Detail) {
+            cvStep3Detail.textContent = `${summary.highMatchCount} de ${summary.totalJobs} ofertas con encaje alto (≥ 70%)`;
+          }
+          populateDiagnosticCard(profile, summary);
+
+          if (cvResultCard) {
+            gsap.fromTo(
+              cvResultCard,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.42, clearProps: "transform,opacity" }
+            );
+          }
+
+          const skillItems = cvResultSkills ? Array.from(cvResultSkills.children) : [];
+          if (skillItems.length > 0) {
+            gsap.fromTo(
+              skillItems,
+              { opacity: 0, y: 8, scale: 0.96 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.28, stagger: 0.035, clearProps: "transform,opacity" }
+            );
+          }
+
+          const metricBoxes = [cvMetricHigh?.parentElement, cvMetricTop?.parentElement, cvMetricEs?.parentElement].filter(Boolean);
+          if (metricBoxes.length > 0) {
+            gsap.fromTo(
+              metricBoxes,
+              { opacity: 0, y: 10 },
+              { opacity: 1, y: 0, duration: 0.34, stagger: 0.07, clearProps: "transform,opacity" }
+            );
+          }
+
+          const counterState = { high: 0, top: 0, es: 0 };
+          if (cvMetricHigh) {
+            gsap.to(counterState, {
+              high: summary.highMatchCount,
+              duration: 0.55,
+              ease: "power2.out",
+              onUpdate: () => {
+                cvMetricHigh.textContent = `${Math.round(counterState.high)} de ${summary.totalJobs}`;
+              },
+            });
+          }
+          if (cvMetricTop && summary.topMatch) {
+            gsap.to(counterState, {
+              top: summary.topMatch.score,
+              duration: 0.65,
+              ease: "power2.out",
+              onUpdate: () => {
+                cvMetricTop.textContent = `${Math.round(counterState.top)}%`;
+              },
+            });
+          }
+          if (cvMetricEs) {
+            gsap.to(counterState, {
+              es: summary.noHighEnglishHighCount,
+              duration: 0.55,
+              ease: "power2.out",
+              onUpdate: () => {
+                cvMetricEs.textContent = String(Math.round(counterState.es));
+              },
+            });
+          }
+        });
+      return;
+    }
+
+    scanTimers.push(
+      setTimeout(() => {
+        setScanProgress(42, 2);
+        if (cvStep1Detail) cvStep1Detail.textContent = `Perfil identificado: ${summary.displayName}`;
+        if (cvStep2Detail) cvStep2Detail.textContent = "Buscando coincidencias y tecnologías puente…";
+      }, 360)
+    );
+
+    scanTimers.push(
+      setTimeout(() => {
+        setScanProgress(78, 3);
+        if (cvStep2Detail) cvStep2Detail.textContent = skillText;
+        if (cvStep3Detail) {
+          cvStep3Detail.textContent = `Evaluando ${summary.totalJobs} ofertas reales del radar…`;
+        }
+      }, 840)
+    );
+
+    scanTimers.push(setTimeout(finish, 1340));
+  }
+
   function openCvDialog() {
     if (!cvDialog || typeof cvDialog.showModal !== "function") return;
+    showCvFormStep();
     fillCvModalFromProfile(savedUserCv || buildDemoProfile());
     cvDialog.showModal();
   }
@@ -1328,10 +1606,21 @@
   });
 
   if (cvDialog) {
-    btnCloseCvModal?.addEventListener("click", () => cvDialog.close());
-    cvDialog.addEventListener("click", (e) => {
-      if (e.target === cvDialog) cvDialog.close();
+    btnCloseCvModal?.addEventListener("click", () => {
+      clearScanTimers();
+      cvDialog.close();
     });
+    btnCloseCvModalResult?.addEventListener("click", () => {
+      clearScanTimers();
+      cvDialog.close();
+    });
+    cvDialog.addEventListener("click", (e) => {
+      if (e.target === cvDialog) {
+        clearScanTimers();
+        cvDialog.close();
+      }
+    });
+    cvDialog.addEventListener("close", clearScanTimers);
   }
 
   cvPdfInput?.addEventListener("change", (e) => {
@@ -1410,7 +1699,42 @@
     state.sort = "match";
     sortSelect.value = "match";
     render();
+    startCvDiagnosticSequence(cleanProfile);
+  });
+
+  btnCvBackEdit?.addEventListener("click", showCvFormStep);
+
+  btnCvApplyClose?.addEventListener("click", () => {
+    clearScanTimers();
     cvDialog?.close();
+    render();
+    document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const bannerEl = document.getElementById("cv-banner");
+      if (bannerEl) {
+        window.gsap.fromTo(
+          bannerEl,
+          { opacity: 0.65, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", clearProps: "transform,opacity" }
+        );
+      }
+      const rows = Array.from(document.querySelectorAll(".job-row")).slice(0, 10);
+      if (rows.length > 0) {
+        window.gsap.fromTo(
+          rows,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.045,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+    }
   });
 
   // Profile / Rubric modal wiring
