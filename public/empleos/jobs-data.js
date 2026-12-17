@@ -988,5 +988,36 @@ window.JOBS_DATA = [
     matchGaps: [
       "Carta a los Reyes: pide al menos 3 años como Data Engineer (ETL/Data Warehouse/Fabric)",
     ],
+  },
+  {
+    id: "clap-your-brand-fullstack-ia",
+    title: "Desarrollador/a Full Stack con IA",
+    company: "Clap Your Brand SL",
+    roleCategory: "fullstack",
+    roleLabel: "Full-Stack (Web / IA)",
+    isFrontendRelated: true,
+    modality: "remoto",
+    location: "España (100% Teletrabajo)",
+    hasSalary: true,
+    salaryMin: 26200,
+    salaryMax: 28500,
+    salaryText: "26.200 € – 28.500 €",
+    experienceBucket: "sin-experiencia",
+    experienceText: "Sin años mínimos (base práctica + IA)",
+    stack: ["React", "TypeScript", "Next.js", "PostgreSQL", "IA", "API REST"],
+    portal: "Indeed",
+    englishRequirement: "none",
+    publishedDate: "2026-12-17",
+    url: "https://es.indeed.com/viewjob?jk=b29f3eb7f2aa73b8",
+    notes:
+      "100 % teletrabajo en español (escuela de negocios online). Desarrollo continuo con Claude Code/Cursor, React, Next.js, TypeScript, Supabase (PostgreSQL/Edge Functions) y Vercel. Al inscribirse piden contar algo que hayas construido con IA y qué problema resolvía.",
+    matchScore: 98,
+    matchTier: "alta",
+    matchStrengths: [
+      "Cubres el 100 % del stack (React, Next.js, TypeScript, PostgreSQL, IA, API REST), 100 % remoto en español, sin años mínimos y salario publicado (26,2k–28,5k €)",
+    ],
+    matchGaps: [
+      "Valoran n8n, CRM o soporte a equipo/alumnos; ideal para presentar este radar y tu trabajo diario con herramientas de IA",
+    ],
   }
 ];
