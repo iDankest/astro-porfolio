@@ -1,5 +1,6 @@
 (() => {
   const JOBS = Array.isArray(window.JOBS_DATA) ? window.JOBS_DATA : [];
+  const JOBS_BY_ID = new Map(JOBS.map((job) => [job.id, job]));
   const DEMO_RAW = window.CANDIDATE_PROFILE || { knownSkills: [], rubric: [] };
   const CVEngine = window.CVEngine;
 
@@ -176,6 +177,12 @@
   const emptyDesc = document.getElementById("empty-desc");
   const btnEmptyIncludeNoSalary = document.getElementById("btn-empty-include-nosalary");
   const btnEmptyReset = document.getElementById("btn-empty-reset");
+  const originNotice = document.getElementById("origin-notice");
+  const originNoticeText = document.getElementById("origin-notice-text");
+  const btnOriginExport = document.getElementById("btn-origin-export");
+  const archivedTrackerSection = document.getElementById("archived-tracker-section");
+  const archivedTrackerCount = document.getElementById("archived-tracker-count");
+  const archivedTrackerList = document.getElementById("archived-tracker-list");
 
   // CV Banner & Modal references
   const cvBanner = document.getElementById("cv-banner");
@@ -281,7 +288,39 @@
     return `${y}-${m}-${d}`;
   }
 
-  function sanitizeTrackEntry(raw) {
+  function sanitizeSnapshotUrl(rawUrl) {
+    if (typeof rawUrl !== "string") return "";
+    const trimmed = rawUrl.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed.slice(0, 500) : "";
+  }
+
+  function sanitizeSnapshot(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const title = typeof raw.title === "string" ? raw.title.trim().slice(0, 140) : "";
+    if (!title) return null;
+    return {
+      title,
+      company: typeof raw.company === "string" ? raw.company.trim().slice(0, 100) : "",
+      url: sanitizeSnapshotUrl(raw.url),
+      portal: typeof raw.portal === "string" ? raw.portal.trim().slice(0, 40) : "",
+      salaryText: typeof raw.salaryText === "string" ? raw.salaryText.trim().slice(0, 60) : "",
+      location: typeof raw.location === "string" ? raw.location.trim().slice(0, 90) : "",
+    };
+  }
+
+  function buildJobSnapshot(job) {
+    if (!job) return null;
+    return sanitizeSnapshot({
+      title: job.title,
+      company: job.company,
+      url: job.url,
+      portal: job.portal,
+      salaryText: job.hasSalary ? job.salaryText : "",
+      location: job.location,
+    });
+  }
+
+  function sanitizeTrackEntry(raw, fallbackJob = null) {
     if (!raw || typeof raw !== "object") return null;
     const status = VALID_STATUSES.has(raw.status) ? raw.status : "pendiente";
     const appliedDate =
@@ -291,7 +330,8 @@
     const note = typeof raw.note === "string" ? raw.note.slice(0, 200) : "";
     const updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : null;
     if (status === "pendiente" && !note.trim() && !appliedDate) return null;
-    return { status, appliedDate, note, updatedAt };
+    const snapshot = sanitizeSnapshot(raw.snapshot) || (fallbackJob ? buildJobSnapshot(fallbackJob) : null);
+    return snapshot ? { status, appliedDate, note, updatedAt, snapshot } : { status, appliedDate, note, updatedAt };
   }
 
   function loadTracker() {
@@ -301,9 +341,22 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
       const out = {};
+      let needsBackfillPersist = false;
       for (const [id, entry] of Object.entries(parsed)) {
-        const clean = sanitizeTrackEntry(entry);
-        if (clean) out[id] = clean;
+        const clean = sanitizeTrackEntry(entry, JOBS_BY_ID.get(id) || null);
+        if (clean) {
+          out[id] = clean;
+          if (!entry?.snapshot && clean.snapshot) {
+            needsBackfillPersist = true;
+          }
+        }
+      }
+      if (needsBackfillPersist) {
+        try {
+          localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(out));
+        } catch {
+          // Ignore storage errors
+        }
       }
       return out;
     } catch {
@@ -337,10 +390,9 @@
   }
 
   function getActiveTrackedCount() {
-    return JOBS.filter((j) => {
-      const st = getJobTrack(j.id).status;
-      return st === "inscrito" || st === "entrevista";
-    }).length;
+    return Object.values(state.tracker).filter(
+      (entry) => entry && (entry.status === "inscrito" || entry.status === "entrevista")
+    ).length;
   }
 
   function persistSavedIds() {
@@ -1005,6 +1057,85 @@
     render();
   }
 
+  function renderArchivedTracked() {
+    if (!archivedTrackerSection || !archivedTrackerList) return;
+    const archivedEntries = Object.entries(state.tracker).filter(([id]) => !JOBS_BY_ID.has(id));
+
+    if (archivedEntries.length === 0) {
+      archivedTrackerSection.hidden = true;
+      archivedTrackerList.replaceChildren();
+      if (archivedTrackerCount) archivedTrackerCount.textContent = "0";
+      return;
+    }
+
+    archivedTrackerSection.hidden = false;
+    if (archivedTrackerCount) archivedTrackerCount.textContent = String(archivedEntries.length);
+
+    const frag = document.createDocumentFragment();
+    for (const [id, entry] of archivedEntries) {
+      const snap = entry.snapshot || {};
+      const title = snap.title || `Oferta archivada (${id})`;
+      const company = snap.company || "";
+      const safeUrl = sanitizeSnapshotUrl(snap.url);
+      const titleHtml = safeUrl
+        ? `<a class="archived-card-title" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>`
+        : `<span class="archived-card-title">${escapeHtml(title)}</span>`;
+
+      const metaParts = [];
+      if (snap.portal) metaParts.push(snap.portal);
+      if (snap.salaryText) metaParts.push(snap.salaryText);
+      if (snap.location) metaParts.push(snap.location);
+      if (entry.appliedDate) {
+        const ago = formatDaysAgo(entry.appliedDate);
+        metaParts.push(
+          `Seguimiento: ${formatShortDate(entry.appliedDate)}${ago ? ` (${ago})` : ""}`
+        );
+      }
+
+      const statusOptionsHtml = ["pendiente", "inscrito", "entrevista", "descartado"]
+        .map(
+          (st) =>
+            `<option value="${st}"${entry.status === st ? " selected" : ""}>${STATUS_LABELS[st]}</option>`
+        )
+        .join("");
+
+      const card = document.createElement("article");
+      card.className = "archived-card";
+      card.innerHTML = `
+        <div class="archived-card-main">
+          <div class="archived-card-head">
+            ${titleHtml}
+            ${company ? `<span class="archived-card-company">· ${escapeHtml(company)}</span>` : ""}
+            <span class="archived-badge">Oferta cerrada</span>
+          </div>
+          ${metaParts.length > 0 ? `<div class="archived-card-meta">${escapeHtml(metaParts.join(" · "))}</div>` : ""}
+        </div>
+        <div class="archived-card-controls">
+          <select
+            class="status-select status-select--${entry.status}"
+            data-archived-status-id="${escapeHtml(id)}"
+            aria-label="Estado de candidatura archivada para ${escapeHtml(title)}"
+          >
+            ${statusOptionsHtml}
+          </select>
+          <input
+            type="text"
+            class="tracker-note-input"
+            data-archived-note-id="${escapeHtml(id)}"
+            value="${escapeHtml(entry.note || "")}"
+            maxlength="200"
+            placeholder="Nota personal (contacto, fecha, fase…)"
+            aria-label="Nota personal para ${escapeHtml(title)}"
+          >
+          <button type="button" class="btn-text" data-archived-remove-id="${escapeHtml(id)}">Quitar</button>
+        </div>
+      `;
+      frag.appendChild(card);
+    }
+
+    archivedTrackerList.replaceChildren(frag);
+  }
+
   function render() {
     renderStackFilterButtons();
     syncControlsUi();
@@ -1012,6 +1143,7 @@
     updateHeaderSummary(jobs);
     renderRows(jobs);
     renderActiveChips();
+    renderArchivedTracked();
 
     resultsCount.textContent =
       jobs.length === 1
@@ -1464,12 +1596,16 @@
       nextDate = null;
     }
 
-    const clean = sanitizeTrackEntry({
-      status: nextStatus,
-      appliedDate: nextDate,
-      note: prev.note,
-      updatedAt: new Date().toISOString(),
-    });
+    const clean = sanitizeTrackEntry(
+      {
+        status: nextStatus,
+        appliedDate: nextDate,
+        note: prev.note,
+        updatedAt: new Date().toISOString(),
+        snapshot: prev.snapshot,
+      },
+      JOBS_BY_ID.get(id) || null
+    );
     if (clean) {
       state.tracker[id] = clean;
     } else {
@@ -1484,12 +1620,16 @@
     if (!(target instanceof HTMLInputElement) || !target.dataset.noteId) return;
     const id = target.dataset.noteId;
     const prev = getJobTrack(id);
-    const clean = sanitizeTrackEntry({
-      status: prev.status,
-      appliedDate: prev.appliedDate,
-      note: target.value,
-      updatedAt: new Date().toISOString(),
-    });
+    const clean = sanitizeTrackEntry(
+      {
+        status: prev.status,
+        appliedDate: prev.appliedDate,
+        note: target.value,
+        updatedAt: new Date().toISOString(),
+        snapshot: prev.snapshot,
+      },
+      JOBS_BY_ID.get(id) || null
+    );
     if (clean) {
       state.tracker[id] = clean;
     } else {
@@ -1498,8 +1638,73 @@
     persistTracker();
   });
 
-  // Export / Import tracker + CV JSON backup
-  btnExportTracker?.addEventListener("click", () => {
+  archivedTrackerList?.addEventListener("change", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLSelectElement) || !target.dataset.archivedStatusId) return;
+    const id = target.dataset.archivedStatusId;
+    const prev = getJobTrack(id);
+    const nextStatus = VALID_STATUSES.has(target.value) ? target.value : "pendiente";
+
+    let nextDate = prev.appliedDate;
+    if (nextStatus === "inscrito" || nextStatus === "entrevista") {
+      if (!nextDate) nextDate = getLocalTodayIso();
+    } else if (nextStatus === "pendiente") {
+      nextDate = null;
+    }
+
+    const clean = sanitizeTrackEntry(
+      {
+        status: nextStatus,
+        appliedDate: nextDate,
+        note: prev.note,
+        updatedAt: new Date().toISOString(),
+        snapshot: prev.snapshot,
+      },
+      JOBS_BY_ID.get(id) || null
+    );
+    if (clean) {
+      state.tracker[id] = clean;
+    } else {
+      delete state.tracker[id];
+    }
+    persistTracker();
+    render();
+  });
+
+  archivedTrackerList?.addEventListener("input", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLInputElement) || !target.dataset.archivedNoteId) return;
+    const id = target.dataset.archivedNoteId;
+    const prev = getJobTrack(id);
+    const clean = sanitizeTrackEntry(
+      {
+        status: prev.status,
+        appliedDate: prev.appliedDate,
+        note: target.value,
+        updatedAt: new Date().toISOString(),
+        snapshot: prev.snapshot,
+      },
+      JOBS_BY_ID.get(id) || null
+    );
+    if (clean) {
+      state.tracker[id] = clean;
+    } else {
+      delete state.tracker[id];
+    }
+    persistTracker();
+  });
+
+  archivedTrackerList?.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const removeBtn = target.closest("[data-archived-remove-id]");
+    if (!(removeBtn instanceof HTMLButtonElement) || !removeBtn.dataset.archivedRemoveId) return;
+    delete state.tracker[removeBtn.dataset.archivedRemoveId];
+    persistTracker();
+    render();
+  });
+
+  function exportTrackerBackup() {
     const payload = {
       version: 2,
       exportedAt: new Date().toISOString(),
@@ -1517,7 +1722,20 @@
     a.remove();
     URL.revokeObjectURL(url);
     if (backupFeedback) backupFeedback.textContent = "Respaldo exportado.";
-  });
+  }
+
+  function initOriginNotice() {
+    if (!originNotice || !originNoticeText) return;
+    const host = window.location.hostname;
+    if (host && host !== "idankest.dev" && host !== "www.idankest.dev") {
+      originNoticeText.textContent =
+        `Tu seguimiento se guarda en local por dominio (${host}). Usa siempre idankest.dev/empleos para mantener un único historial, o exporta tu respaldo JSON para moverlo.`;
+      originNotice.hidden = false;
+    }
+  }
+
+  btnExportTracker?.addEventListener("click", exportTrackerBackup);
+  btnOriginExport?.addEventListener("click", exportTrackerBackup);
 
   btnImportTracker?.addEventListener("click", () => {
     importTrackerFile?.click();
@@ -1535,7 +1753,7 @@
       const nextTracker = {};
       if (parsed.tracker && typeof parsed.tracker === "object" && !Array.isArray(parsed.tracker)) {
         for (const [id, entry] of Object.entries(parsed.tracker)) {
-          const clean = sanitizeTrackEntry(entry);
+          const clean = sanitizeTrackEntry(entry, JOBS_BY_ID.get(id) || null);
           if (clean) nextTracker[id] = clean;
         }
       }
@@ -1893,6 +2111,7 @@
 
   renderPortalCheckboxes();
   setupSwitchFallbacks();
+  initOriginNotice();
   setActiveProfile(activeProfile);
   render();
 })();

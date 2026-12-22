@@ -2228,6 +2228,150 @@ dialog.profile-dialog::backdrop {
   transform: scale(0.98);
 }
 
+.origin-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.2rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.origin-notice p {
+  margin: 0;
+  flex: 1 1 320px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.origin-notice-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.archived-tracker {
+  margin-top: 2.2rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.archived-tracker-header h2 {
+  margin: 0.25rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.archived-tracker-sub {
+  margin: 0 0 1.05rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.archived-tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.archived-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.2rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.archived-card-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.archived-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.28rem;
+}
+
+.archived-card-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+a.archived-card-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.archived-card-company {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.archived-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.46rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.archived-card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.archived-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1 1 340px;
+  justify-content: flex-end;
+}
+
+.archived-card-controls .tracker-note-input {
+  flex: 1 1 200px;
+  min-width: 170px;
+  max-width: 300px;
+}
+
+@media (max-width: 680px) {
+  .archived-card-controls {
+    justify-content: flex-start;
+  }
+
+  .archived-card-controls .tracker-note-input {
+    max-width: none;
+    width: 100%;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--border-hairline);
   padding-block: 1.6rem 2.4rem;

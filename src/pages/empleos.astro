@@ -76,6 +76,14 @@ export const prerender = true;
   </header>
 
   <main id="ofertas" tabindex="-1" class="container page-main">
+    <aside id="origin-notice" class="origin-notice" hidden aria-label="Aviso de dominio local">
+      <p id="origin-notice-text"></p>
+      <div class="origin-notice-actions">
+        <button type="button" id="btn-origin-export" class="btn-outline btn-xs">Exportar respaldo JSON</button>
+        <a href="https://idankest.dev/empleos/" class="btn-outline btn-xs">Abrir idankest.dev/empleos →</a>
+      </div>
+    </aside>
+
     <section class="command-bar" aria-label="Filtros y ordenación">
       <form id="filters-form" class="filters-form" novalidate>
         <!-- Fila 1: Búsqueda, ordenación y más filtros -->
@@ -309,14 +317,25 @@ export const prerender = true;
         </div>
       </div>
     </section>
+
+    <section id="archived-tracker-section" class="archived-tracker" aria-labelledby="archived-tracker-title" hidden>
+      <header class="archived-tracker-header">
+        <div>
+          <p class="dialog-eyebrow">HISTORIAL CONSERVADO EN LOCAL</p>
+          <h2 id="archived-tracker-title">Candidaturas de ofertas ya cerradas (<span id="archived-tracker-count">0</span>)</h2>
+          <p class="archived-tracker-sub">Estas ofertas ya salieron del radar activo, pero conservamos tu estado, fecha y notas en este navegador.</p>
+        </div>
+      </header>
+      <div id="archived-tracker-list" class="archived-tracker-list"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
         Construido por <a href="/">Kilian Sánchez</a> (<a href="/blog">blog</a>) ·
-        Datos verificados el 15 de diciembre de 2026 en InfoJobs, Tecnoempleo, LinkedIn, Manfred, Glassdoor e Indeed.
-        Tu CV y tu seguimiento se procesan 100 % en local dentro de tu navegador.
+        Datos actualizados al 17 de diciembre de 2026 en InfoJobs, Tecnoempleo, LinkedIn, Manfred, Glassdoor e Indeed.
+        Tu CV y tu historial de seguimiento se conservan 100 % en local dentro de tu navegador aunque roten las ofertas.
       </p>
     </div>
   </footer>
