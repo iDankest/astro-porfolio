@@ -1,18 +1,17 @@
 export interface Track {
 	title: string;
 	artist: string;
-	/** URL https de la portada (o data URI, una vez descargada) */
+	/** Portada como data URI */
 	cover: string | null;
 }
 
 export interface NowPlaying {
+	/** Si es false, `track` es una canción escuchada hace poco */
 	playing: boolean;
-	/** Lo que suena ahora o, si no suena nada, lo último escuchado */
 	track: Track;
-	/** Canciones anteriores a `track`, sin repetir, de más a menos reciente */
-	recent: Track[];
-	/** Lo más escuchado del último mes */
-	top: Track[];
+	/** Segundos reproducidos y restantes (0 si no suena nada) */
+	elapsed: number;
+	left: number;
 }
 
 export interface Language {
