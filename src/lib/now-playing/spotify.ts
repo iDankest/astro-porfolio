@@ -9,7 +9,7 @@ const UID = "11158627011"; // público: es el de open.spotify.com/user/…
 // El proxy de imágenes de GitHub espera pocos segundos: mejor fallar pronto y
 // servir la tarjeta de reserva que dejar una imagen rota.
 const TIMEOUT = 5000;
-const PAUSE_CHECK_DELAY = 700;
+const PAUSE_CHECK_DELAY = 100;
 
 async function getWidget(cover: boolean): Promise<string> {
 	const query = new URLSearchParams({
@@ -39,18 +39,18 @@ const cleanTitle = (title: string) => title.replace(/\s*[([](feat|ft|with)\.? [^
 export async function getNowPlaying(): Promise<NowPlaying | null> {
 	try {
 		// El servicio dice «Now playing» también en pausa. Se pide dos veces con un
-		// pequeño margen: si el progreso no avanza, es que no está sonando.
-		const [svg, later] = await Promise.all([
-			getWidget(true),
-			new Promise((resolve) => setTimeout(resolve, PAUSE_CHECK_DELAY))
-				.then(() => getWidget(false))
-				.catch(() => null),
-		]);
+		// pequeño margen: si el progreso (con precisión de ms) no avanza, no está sonando.
+		const second = new Promise((resolve) => setTimeout(resolve, PAUSE_CHECK_DELAY))
+			.then(() => getWidget(false))
+			.catch(() => null);
+		const svg = await getWidget(true);
 
 		const title = cleanTitle(text(svg, "track-name"));
 		if (!title) return null;
 
 		const live = text(svg, "status-text") === "Now playing";
+		// Si no hay nada en reproducción, no hace falta esperar a la segunda.
+		const later = live ? await second : null;
 		const paused = later !== null && progress(svg) === progress(later);
 		const playing = live && !paused;
 
