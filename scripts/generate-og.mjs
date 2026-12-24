@@ -140,7 +140,7 @@ const html = `<!DOCTYPE html>
 	<div class="rule"></div>
 	<h1 class="name">Kilian<span class="last">Sánchez<span class="cursor">_</span></span></h1>
 	<div class="bottom">
-		<span class="role"><span class="bracket">[</span> Desarrollador Web · Front-End <span class="bracket">]</span></span>
+		<span class="role"><span class="bracket">[</span> Full Stack · IA y agentes <span class="bracket">]</span></span>
 		<span class="url">idankest.dev</span>
 	</div>
 </body>

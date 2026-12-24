@@ -41,5 +41,10 @@ export const techs = {
     graphql: { name: "GraphQL", icon: "simple-icons:graphql" },
     three: { name: "Three.js", icon: "devicon:threejs" },
     gsap: { name: "GSAP", icon: "simple-icons:greensock" },
+    hono: { name: "Hono", icon: "simple-icons:hono" },
+    fastapi: { name: "FastAPI", icon: "devicon:fastapi" },
+    redis: { name: "Redis", icon: "devicon:redis" },
+    mcp: { name: "MCP", icon: "simple-icons:modelcontextprotocol" },
+    ollama: { name: "Ollama", icon: "simple-icons:ollama" },
     jira: { name: "JIRA", icon: "devicon:jira" },
 };

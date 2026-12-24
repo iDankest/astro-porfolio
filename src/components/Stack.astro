@@ -2,16 +2,30 @@
 import { Icon } from 'astro-icon/components';
 
 const stack = [
-	{ name: "HTML5", icon: "devicon:html5" },
-	{ name: "CSS3", icon: "devicon:css3" },
-	{ name: "JavaScript", icon: "devicon:javascript" },
-	{ name: "Vue.js", icon: "devicon:vuejs" },
-	{ name: "Tailwind", icon: "devicon:tailwindcss" },
-	{ name: "PHP", icon: "devicon:php" },
-	{ name: "Symfony", icon: "devicon:symfony" },
-	{ name: "MySQL", icon: "devicon:mysql" },
-	{ name: "Git", icon: "devicon:git" },
+	{ name: "TypeScript", icon: "devicon:typescript" },
+	{ name: "Vue", icon: "devicon:vuejs" },
+	{ name: "Claude Code", icon: "simple-icons:claudecode" },
+	{ name: "Nuxt", icon: "devicon:nuxtjs" },
 	{ name: "Astro", icon: "devicon:astro" },
+	{ name: "MCP", icon: "simple-icons:modelcontextprotocol" },
+	{ name: "Next.js", icon: "simple-icons:nextdotjs" },
+	{ name: "React", icon: "devicon:react" },
+	{ name: "Tailwind", icon: "devicon:tailwindcss" },
+	{ name: "Node.js", icon: "devicon:nodejs" },
+	{ name: "Hono", icon: "simple-icons:hono" },
+	{ name: "Python", icon: "devicon:python" },
+	{ name: "FastAPI", icon: "devicon:fastapi" },
+	{ name: "Ollama", icon: "simple-icons:ollama" },
+	{ name: "n8n", icon: "simple-icons:n8n" },
+	{ name: "Docker", icon: "devicon:docker" },
+	{ name: "Go", icon: "devicon:go" },
+	{ name: "PostgreSQL", icon: "devicon:postgresql" },
+	{ name: "Redis", icon: "devicon:redis" },
+	{ name: "Swift", icon: "devicon:swift" },
+	{ name: "Rust", icon: "simple-icons:rust" },
+	{ name: "PHP", icon: "devicon:php" },
+	{ name: "Symfony", icon: "simple-icons:symfony" },
+	{ name: "Git", icon: "devicon:git" },
 ];
 ---
 
@@ -75,6 +89,11 @@ const stack = [
 			black 92%,
 			transparent 100%
 		);
+	}
+
+	/* Más elementos que antes: se alarga la vuelta para mantener la velocidad. */
+	.marquee-track {
+		animation-duration: 95s;
 	}
 
 	.marquee:hover .marquee-track {

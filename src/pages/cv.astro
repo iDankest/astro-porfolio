@@ -6,7 +6,7 @@ import { projects } from "../data/proyects.js";
 import { techs } from "../data/techs.js";
 import "../styles/global.css";
 
-const featuredNames = ["Reelify", "Keytrends 3D Landing", "PrismaCrawler 2.0", "VoicePrompt"];
+const featuredNames = ["Afterwords", "Keytrends SEO MCP", "Reelify", "PrismaCrawler 2.0", "VoicePrompt"];
 const featuredProjects = featuredNames
 	.map((name) => projects.find((project) => project.name === name))
 	.filter(Boolean);
@@ -16,21 +16,29 @@ const contacts = [
 	{ label: "LinkedIn", value: "linkedin.com/in/dankest", href: "https://www.linkedin.com/in/dankest/" },
 	{ label: "GitHub", value: "github.com/idankest", href: "https://github.com/idankest" },
 	{ label: "Web", value: "idankest.dev", href: "https://idankest.dev" },
-	{ label: "Location", value: "Canarias, Espana", href: null },
+	{ label: "Ubicación", value: "Canarias, España", href: null },
 ];
 
 const skills = [
 	{
+		label: "IA y agentes",
+		items: ["Claude Code", "Codex", "OpenCode", "Agentes", "MCP", "Plugins y skills", "RAG", "Gemini", "Ollama", "n8n"],
+	},
+	{
 		label: "Front-End",
-		items: ["Next.js", "Astro", "Vue", "React", "Nuxt", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion"],
+		items: ["TypeScript", "Vue", "Nuxt", "Astro", "React", "Next.js", "Tailwind CSS", "Three.js", "GSAP"],
 	},
 	{
-		label: "Back-End",
-		items: ["Node.js", "Express", "GraphQL", "PHP", "Symfony", "Go", "PostgreSQL", "MySQL", "REST APIs"],
+		label: "Back-End y datos",
+		items: ["Node.js", "Hono", "Express", "Python", "FastAPI", "Go", "GraphQL", "PHP", "Symfony", "PostgreSQL", "MySQL", "Redis"],
 	},
 	{
-		label: "Tools & IA",
-		items: ["Automatizaciones IA", "Git", "Docker", "Python", "Gemini AI", "JIRA", "Swift", "Rust", "Figma"],
+		label: "Infraestructura y herramientas",
+		items: ["Docker", "Ubuntu Server", "Tailscale", "GitHub Actions", "Git", "JIRA", "Figma"],
+	},
+	{
+		label: "Apps nativas",
+		items: ["Swift", "Rust"],
 	},
 ];
 
@@ -40,18 +48,19 @@ const experience = [
 		role: "Desarrollador Web",
 		company: "Keytrends",
 		points: [
-			"Desarrollo de productos web en remoto con Next.js y GraphQL, con foco primordial en automatizaciones con IA y flujos de trabajo eficientes.",
-			"Desarrollo y maquetacion de interfaces web, integracion de APIs y resolucion de incidencias.",
-			"Colaboracion con el equipo mediante Git y flujos de trabajo en JIRA.",
+			"Desarrollo de producto web en remoto con Next.js y GraphQL, con foco principal en automatizaciones con IA.",
+			"Servidores MCP en TypeScript que conectan agentes de IA con Google Search Console y WordPress.",
+			"Desarrollo y maquetación de interfaces web, integración de APIs y resolución de incidencias.",
+			"Colaboración con el equipo mediante Git y flujos de trabajo en JIRA.",
 		],
 	},
 	{
 		period: "Dic 2025 - Mar 2026",
-		role: "Tecnico en reparaciones y ventas",
+		role: "Técnico en reparaciones y ventas",
 		company: "iServices",
 		points: [
-			"Diagnostico tecnico, reparacion de dispositivos moviles y atencion directa al cliente.",
-			"Trabajo con incidencias reales, comunicacion clara y resolucion bajo presion.",
+			"Diagnóstico técnico, reparación de dispositivos móviles y atención directa al cliente.",
+			"Trabajo con incidencias reales, comunicación clara y resolución bajo presión.",
 		],
 	},
 	{
@@ -59,17 +68,17 @@ const experience = [
 		role: "Desarrollador Web",
 		company: "ISLASSEM",
 		points: [
-			"Mantenimiento de paginas web, WordPress, politicas de cookies y proteccion de datos.",
+			"Mantenimiento de páginas web, WordPress, políticas de cookies y protección de datos.",
 			"Apoyo en tareas web orientadas a cumplimiento, contenido y mejoras operativas.",
 		],
 	},
 	{
 		period: "Mar 2019 - Nov 2019",
-		role: "Tecnico IT",
+		role: "Técnico IT",
 		company: "BitBox S.L",
 		points: [
-			"Soporte HelpDesk, instalacion de sistemas y mantenimiento de equipos informaticos.",
-			"Intervenciones en hardware, racks y resolucion de incidencias de usuario.",
+			"Soporte HelpDesk, instalación de sistemas y mantenimiento de equipos informáticos.",
+			"Intervenciones en hardware, racks y resolución de incidencias de usuario.",
 		],
 	},
 ];
@@ -82,8 +91,8 @@ const education = [
 	},
 	{
 		period: "2025",
-		title: "Piscina de programacion",
-		center: "42 Malaga",
+		title: "Piscina de programación",
+		center: "42 Málaga",
 	},
 	{
 		period: "2024 - 2025",
@@ -99,11 +108,11 @@ const education = [
 ---
 
 <Layout
-	title="CV - Kilian Sanchez | Front-End Developer"
-	description="Curriculum de Kilian Sanchez, Front-End Developer en Canarias. Astro, Vue, React, TypeScript y proyectos con IA."
+	title="CV - Kilian Sánchez | Full Stack, IA y agentes"
+	description="Currículum de Kilian Sánchez, desarrollador full stack en Canarias. TypeScript, Vue, Astro, Next.js, agentes de IA y servidores MCP."
 >
 	<main class="cv-page">
-		<div class="cv-toolbar" aria-label="Acciones del curriculum">
+		<div class="cv-toolbar" aria-label="Acciones del currículum">
 			<a class="toolbar-link" href="/">Portfolio</a>
 			<a class="download-btn" href="/Kilian-Sanchez-CV.pdf" download>
 				<span>Descargar PDF</span>
@@ -115,16 +124,16 @@ const education = [
 			</a>
 		</div>
 
-		<section class="cv-sheet" id="cv-document" aria-label="Curriculum Vitae de Kilian Sanchez">
+		<section class="cv-sheet" id="cv-document" aria-label="Currículum de Kilian Sánchez">
 			<header class="cv-header">
 				<div>
-					<p class="eyebrow-line">Disponible para roles Front-End / Available for Front-End roles</p>
-					<h1>Kilian Sanchez</h1>
-					<p class="role">Front-End Developer / Desarrollador Web Front-End</p>
+					<p class="eyebrow-line">Front-End · Full Stack · IA aplicada</p>
+					<h1>Kilian Sánchez</h1>
+					<p class="role">Desarrollador Full Stack · IA y agentes</p>
 				</div>
 				<p class="summary">
-					Desarrollador front-end con foco en interfaces cuidadas, rendimiento, accesibilidad y producto.
-					I build clean, maintainable user interfaces with strong visual judgement and practical full-stack context.
+					Desarrollador full stack con el corazón en el front-end. Construyo interfaces cuidadas, agentes de IA
+					y servidores MCP, y los llevo a producción con Docker en mi propio servidor.
 				</p>
 			</header>
 
@@ -180,7 +189,7 @@ const education = [
 					</section>
 				</section>
 
-				<aside class="side-column" aria-label="Competencias y formacion">
+				<aside class="side-column" aria-label="Competencias y formación">
 					<section class="cv-section">
 						<h2>Competencias</h2>
 						<div class="skill-list">
@@ -194,7 +203,7 @@ const education = [
 					</section>
 
 					<section class="cv-section">
-						<h2>Formacion</h2>
+						<h2>Formación</h2>
 						<div class="education-list">
 							{education.map((item) => (
 								<article>
@@ -208,8 +217,8 @@ const education = [
 					<section class="cv-section">
 						<h2>Perfil</h2>
 						<p class="profile-note">
-							Me interesa trabajar en equipos donde el front-end importe de verdad: interfaces claras,
-							buen rendimiento, jerarquia visual, accesibilidad y codigo mantenible.
+							Me interesa trabajar en equipos que cuiden el front-end y usen la IA con criterio: interfaces
+							claras, buen rendimiento, accesibilidad y código mantenible.
 						</p>
 					</section>
 				</aside>
@@ -574,6 +583,10 @@ const education = [
 		}
 
 		:global(body::before),
+		:global(.cmdk-trigger),
+		:global(.prefs),
+		:global(.cursor-dot),
+		:global(.cursor-ring),
 		.cv-toolbar {
 			display: none !important;
 		}

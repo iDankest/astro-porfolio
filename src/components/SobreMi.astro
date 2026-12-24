@@ -41,7 +41,7 @@ const socials = [
 			</h1>
 			<div class="hero-role reveal reveal-delay-3">
 				<span class="role-bracket">[</span>
-				<span class="role-text">Desarrollador Web · Front-End</span>
+				<span class="role-text">Full Stack · IA y agentes</span>
 				<span class="role-bracket">]</span>
 			</div>
 		</div>
@@ -51,35 +51,30 @@ const socials = [
 				<Image
 					src={perfil}
 					alt="Kilian Sánchez"
-					widths={[320, 480, 640]}
-					sizes="(max-width: 900px) 80vw, 320px"
-					quality={80}
+					widths={[320, 400, 640, 800]}
+					sizes="(max-width: 900px) min(350px, 100vw), clamp(300px, 30vw, 400px)"
+					quality={86}
 					format="webp"
 					loading="eager"
 					fetchpriority="high"
 				/>
-				<div class="portrait-stamp">
-					<span>EST.</span>
-					<span>2023</span>
-				</div>
 			</div>
 			<div class="portrait-tags">
-				<span class="tag">Vue.js</span>
+				<span class="tag">Vue</span>
 				<span class="tag">Astro</span>
-				<span class="tag">Tailwind</span>
-				<span class="tag">Node</span>
-				<span class="tag">Express</span>
+				<span class="tag">TypeScript</span>
+				<span class="tag">Agentes IA</span>
 			</div>
 		</div>
 
 		<div class="hero-bio reveal reveal-delay-4">
 			<p class="bio-lead">
-				<span class="bio-drop">A</span>pasionado del <em>Front-End</em>, construyendo interfaces que se sienten tan bien como se ven.
+				<span class="bio-drop">A</span>pasionado del <em>Front-End</em>, y ahora también de poner la <em>IA</em> a trabajar de verdad.
 			</p>
 			<p class="bio-body">
-				Mi enfoque está en los detalles: tipografía, movimiento, jerarquía. Gracias a una base sólida en
-				<em>Front-End</em> y conocimientos prácticos de <em>Back-End</em>, puedo llevar una idea desde
-				el boceto hasta producción — limpio, mantenible y con intención.
+				En Keytrends desarrollo producto web y automatizaciones con IA. Por mi cuenta construyo
+				<em>agentes</em>, <em>servidores MCP</em> y apps, y los despliego con Docker en mi propio servidor.
+				Cuido la tipografía, el movimiento y la jerarquía, y llevo una idea desde el boceto hasta producción.
 			</p>
 			<div class="hero-socials">
 				{socials.map((s) => (
@@ -217,68 +212,52 @@ const socials = [
 
 	.hero-portrait {
 		grid-area: portrait;
+		place-self: center end;
+		width: clamp(240px, 24vw, 320px);
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		align-items: flex-end;
 	}
 
 	.portrait-frame {
 		position: relative;
-		width: clamp(220px, 22vw, 320px);
-		aspect-ratio: 3 / 4;
-		border: 1px solid var(--line);
-		background: var(--ink-2);
-		overflow: hidden;
-		transition: transform 0.6s var(--ease-out-expo);
-	}
-
-	.portrait-frame:hover { transform: translateY(-4px); }
-
-	.portrait-frame::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, transparent 60%, rgba(10, 10, 12, 0.4));
-		z-index: 1;
-		pointer-events: none;
+		aspect-ratio: 4 / 5;
 	}
 
 	.portrait-frame :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		filter: grayscale(0.15) contrast(1.05);
-		transition: filter 0.6s, transform 0.6s var(--ease-out-expo);
+		filter: saturate(0.9) contrast(1.04);
 	}
 
-	.portrait-frame:hover :global(img) {
-		filter: grayscale(0) contrast(1.08);
-		transform: scale(1.04);
-	}
-
-	.portrait-stamp {
+	.portrait-frame::before,
+	.portrait-frame::after {
+		content: "";
 		position: absolute;
-		top: 0.7rem;
-		left: 0.7rem;
-		display: flex;
-		gap: 0.4rem;
-		font-family: var(--font-mono);
-		font-size: 9.5px;
-		letter-spacing: 0.18em;
-		color: var(--text);
-		background: var(--ink);
-		padding: 0.3rem 0.5rem;
-		border: 1px solid var(--line);
-		z-index: 2;
+		width: 1rem;
+		height: 1rem;
+		border: solid var(--acid);
+		pointer-events: none;
+	}
+
+	.portrait-frame::before {
+		top: -5px;
+		left: -5px;
+		border-width: 1px 0 0 1px;
+	}
+
+	.portrait-frame::after {
+		right: -5px;
+		bottom: -5px;
+		border-width: 0 1px 1px 0;
 	}
 
 	.portrait-tags {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.3rem;
-		max-width: clamp(220px, 22vw, 320px);
-		justify-content: flex-end;
+		justify-content: center;
 	}
 
 	.tag {
@@ -290,6 +269,15 @@ const socials = [
 		border-radius: 999px;
 		color: var(--text-dim);
 		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	/* En móvil la columna mide 280px: se compactan para que quepan en una línea. */
+	@media (max-width: 900px) {
+		.tag {
+			letter-spacing: 0.04em;
+			padding-inline: 0.45rem;
+		}
 	}
 
 	.hero-bio {
@@ -421,9 +409,10 @@ const socials = [
 				"bio";
 			gap: 2.5rem;
 		}
-		.hero-portrait { align-items: flex-start; }
+		.hero-portrait {
+			width: min(280px, 80vw);
+			justify-self: start;
+		}
 		.hero-name .name-word { font-size: clamp(4rem, 18vw, 8rem); }
-		.portrait-frame { width: min(280px, 80vw); }
-		.portrait-tags { max-width: min(280px, 80vw); justify-content: flex-start; }
 	}
 </style>
