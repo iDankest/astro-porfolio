@@ -12,8 +12,9 @@ export const GET: APIRoute = async () => {
 	return new Response(renderCard(now, languages), {
 		headers: {
 			"Content-Type": "image/svg+xml; charset=utf-8",
-			// GitHub no debe guardarla; Netlify la retiene 5 s para no saturar al servicio.
-			"Cache-Control": "no-cache, no-store, must-revalidate",
+			// GitHub ignora `no-cache` y guarda la imagen minutos; `s-maxage=1` sí lo respeta.
+			// Netlify la retiene 5 s para no saturar al servicio.
+			"Cache-Control": "max-age=0, s-maxage=1",
 			"Netlify-CDN-Cache-Control": "public, max-age=5",
 			"X-Robots-Tag": "noindex",
 		},
