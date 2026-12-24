@@ -55,7 +55,6 @@ function draw(font: Font, text: string, x: number, y: number, size: number, fill
 	return `<path fill="${fill}" d="${d}"/>`;
 }
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const round = (n: number) => Number(n.toFixed(2));
 
 // ── Portada y disco ──────────────────────────────────────────────────────────
@@ -74,23 +73,19 @@ const disc = () => {
 	return `<g clip-path="url(#right)"><g class="slide"><g class="spin"><circle cx="${DISC_X}" cy="110" r="76" fill="#121214" stroke="#4a4a50"/>${grooves}<path d="M${DISC_X} 110l-26-71a76 76 0 0 1 42-3ZM${DISC_X} 110l26 71a76 76 0 0 1-42 3Z" fill="${CREAM}" opacity=".16"/><circle cx="${DISC_X}" cy="110" r="30" fill="${LIME}"/><path d="M${DISC_X} 88a22 22 0 0 1 22 22" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="${DISC_X}" cy="110" r="5" fill="${INK}"/></g></g><rect x="190" y="50" width="12" height="120" fill="url(#shade)"/></g>`;
 };
 
-// ── Título, artista y progreso ───────────────────────────────────────────────
-function info(track: Track, x: number, progress: string | null): string {
+// ── Título y artista ─────────────────────────────────────────────────────────
+function info(track: Track, x: number): string {
 	const max = 596 - x;
 	const size = [44, 38, 32, 28].find((s) => measure(HEAVY, track.title, s, -s / 32) <= max - 16) ?? 28;
 	const spacing = -size / 32;
 	const title = fit(HEAVY, track.title, size, max - 16, spacing);
-	const y = progress === null ? 112 : 102;
+	const y = 112;
 	const dot = round(size / 4.4);
 	const end = x + measure(HEAVY, title, size, spacing) + 3;
 
 	let out = draw(HEAVY, title, x - 2, y, size, CREAM, spacing);
 	if (title === track.title) out += `<rect x="${round(end)}" y="${y - dot}" width="${dot}" height="${dot}" fill="${LIME}"/>`;
 	out += draw(MONO, fit(MONO, track.artist, 19, max), x, y + 32, 19, LIME);
-	if (progress !== null) {
-		out += `<rect x="${x}" y="164" width="250" height="4" rx="2" fill="${RAIL}"/><g clip-path="url(#bar)"><rect class="${progress}" x="${x}" y="164" width="250" height="4" rx="2" fill="${LIME}"/></g>`;
-		out += draw(MONO, clock(track.duration), x + 262, 171, 13, DIM);
-	}
 	return out;
 }
 
@@ -146,58 +141,45 @@ function panels(list: { heading: string; body: string }[]): { svg: string; css: 
 }
 
 // ── Tarjeta ──────────────────────────────────────────────────────────────────
-const PLACEHOLDER: Track = { title: "Mi Spotify", artist: "pulsa para escuchar", duration: 0, cover: null };
+const PLACEHOLDER: Track = { title: "Mi Spotify", artist: "pulsa para escuchar", cover: null };
 
 export function renderCard(now: NowPlaying | null, languages: Language[]): string {
-	const { playing, position, track, queue, top } = now ?? {
-		playing: false,
-		position: 0,
-		track: PLACEHOLDER,
-		queue: [],
-		top: [],
-	};
+	const { playing, track, recent, top } = now ?? { playing: false, track: PLACEHOLDER, recent: [], top: [] };
 	const x = playing ? 286 : 224;
-	const next = playing ? queue[0] : undefined;
 
-	// La imagen no puede consultar Spotify otra vez, pero sí sabe cuánto le queda a
-	// la canción y cuál viene después: el cambio de disco se programa para ese segundo.
-	const left = Math.max(3, track.duration - position);
-	const swap = left + 0.7;
-
-	// Con `now` / `next` se cruzan las dos canciones en el instante del cambio.
-	const cross = (a: string, b: string | null) =>
-		b === null ? a : `<g class="now">${a}</g><g class="next">${b}</g>`;
+	// Al abrirse, la tarjeta «cambia de disco»: se ve la canción anterior, el disco se
+	// guarda, cambia la portada y sale girando lo que suena ahora. Sin animación
+	// (prefers-reduced-motion) se ve directamente la canción actual.
+	// La animación corre aunque la imagen quede fuera de pantalla, y en el README está
+	// al final: por eso el disco vuelve a entrar y salir cada 15 s, ya sin cambiar de canción.
+	const previous = playing ? recent[0] : undefined;
+	const cross = (draw: (t: Track) => string) =>
+		previous ? `<g class="before">${draw(previous)}</g><g class="after">${draw(track)}</g>` : draw(track);
 
 	const list = [];
-	if (queue.length)
-		list.push({ heading: "a continuación", body: cross(songs(queue), next ? songs(queue.slice(1)) : null) });
+	if (recent.length) list.push({ heading: "escuchado hace poco", body: songs(recent) });
 	if (top.length) list.push({ heading: "en bucle este mes", body: songs(top) });
 	if (languages.length) list.push({ heading: "lo que más programo", body: techs(languages) });
 	const side = panels(list);
 
-	const start = -250 * (1 - Math.min(1, position / track.duration));
 	const motion = playing
 		? `
-.slide{animation:out 1.1s .4s cubic-bezier(.2,.8,.2,1) both${next ? `,in .7s ${round(left)}s cubic-bezier(.6,0,.8,.3) forwards,out 1.1s ${round(swap + 0.6)}s cubic-bezier(.2,.8,.2,1) forwards` : ""}}
-.spin{transform-origin:${DISC_X}px 110px;animation:up 1.4s 1.1s ease-in both,spin 3.6s 2.5s linear infinite}
+.spin{transform-origin:${DISC_X}px 110px;animation:spin 3.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes out{from{transform:translateX(${HIDDEN}px)}to{transform:none}}
 @keyframes in{from{transform:none}to{transform:translateX(${HIDDEN}px)}}
-@keyframes up{to{transform:rotate(81deg)}}
-@keyframes spin{from{transform:rotate(81deg)}to{transform:rotate(441deg)}}
-.bar{animation:bar ${round(left)}s linear both}
-@keyframes bar{from{transform:translateX(${round(start)}px)}}
-.next{opacity:0}` +
-			(next
+@keyframes again{0%,16%,to{transform:none}5%,8%{transform:translateX(${HIDDEN}px)}}` +
+			(previous
 				? `
-.now{animation:bye .3s ${round(swap)}s ease-in forwards}
-.next{animation:hi .3s ${round(swap + 0.3)}s ease-out forwards}
-.bar2{animation:bar2 ${round(next.duration)}s ${round(left)}s linear both}
-@keyframes bye{to{opacity:0}}
-@keyframes hi{to{opacity:1}}
-@keyframes bar2{from{transform:translateX(-250px)}}`
-				: "")
+.before{opacity:0;animation:bye .3s 2.3s ease-in both}
+.after{animation:hi .3s 2.6s ease-out both}
+.slide{animation:in .7s 1.6s cubic-bezier(.6,0,.8,.3) both,out 1.1s 2.9s cubic-bezier(.2,.8,.2,1) forwards,again 15s 15s ease-in-out infinite}
+@keyframes bye{from{opacity:1}to{opacity:0}}
+@keyframes hi{from{opacity:0}to{opacity:1}}`
+				: `
+.slide{animation:out 1.1s .4s cubic-bezier(.2,.8,.2,1) both,again 15s 15s ease-in-out infinite}`)
 		: "";
 
 	const label = escapeXml(`${track.title}, ${track.artist}`);
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="${label}"><title>${label}</title><defs><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".03 .3 .62 .95"/><feFuncG type="table" tableValues=".03 .4 .82 1"/><feFuncB type="table" tableValues=".04 .04 .05 .8"/></feComponentTransfer></filter><clipPath id="square"><rect x="28" y="28" width="164" height="164" rx="12"/></clipPath><clipPath id="right"><rect x="186" y="20" width="90" height="180"/></clipPath><clipPath id="bar"><rect x="${x}" y="164" width="250" height="4" rx="2"/></clipPath><linearGradient id="shade"><stop stop-opacity=".7"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><style>${side.css}${motion}@media(prefers-reduced-motion:reduce){*{animation:none!important}.first{opacity:1}}</style><rect x=".5" y=".5" width="879" height="219" rx="20" fill="${INK}" stroke="#303036"/>${playing ? disc() : ""}<g clip-path="url(#square)">${cross(cover(track), next ? cover(next) : null)}</g><rect x="28.5" y="28.5" width="163" height="163" rx="12" fill="none" stroke="${LIME}" stroke-opacity=".4"/>${cross(info(track, x, playing ? "bar" : null), next ? info(next, x, "bar2") : null)}${side.svg}</svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="${label}"><title>${label}</title><defs><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".03 .3 .62 .95"/><feFuncG type="table" tableValues=".03 .4 .82 1"/><feFuncB type="table" tableValues=".04 .04 .05 .8"/></feComponentTransfer></filter><clipPath id="square"><rect x="28" y="28" width="164" height="164" rx="12"/></clipPath><clipPath id="right"><rect x="186" y="20" width="90" height="180"/></clipPath><linearGradient id="shade"><stop stop-opacity=".7"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><style>${side.css}${motion}@media(prefers-reduced-motion:reduce){*{animation:none!important}.first{opacity:1}}</style><rect x=".5" y=".5" width="879" height="219" rx="20" fill="${INK}" stroke="#303036"/>${playing ? disc() : ""}<g clip-path="url(#square)">${cross(cover)}</g><rect x="28.5" y="28.5" width="163" height="163" rx="12" fill="none" stroke="${LIME}" stroke-opacity=".4"/>${cross((t) => info(t, x))}${side.svg}</svg>`;
 }

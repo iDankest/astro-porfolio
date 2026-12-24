@@ -3,7 +3,7 @@
 import type { APIRoute } from "astro";
 import { renderCard } from "../../lib/now-playing/card";
 import { getLanguages } from "../../lib/now-playing/languages";
-import { getNowPlaying } from "../../lib/now-playing/spotify";
+import { getNowPlaying } from "../../lib/now-playing/lastfm";
 
 export const prerender = false;
 
@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
 	return new Response(renderCard(now, languages), {
 		headers: {
 			"Content-Type": "image/svg+xml; charset=utf-8",
-			// GitHub no debe guardarla; Netlify la retiene 5 s para no saturar a Spotify.
+			// GitHub no debe guardarla; Netlify la retiene 5 s para no saturar a Last.fm.
 			"Cache-Control": "no-cache, no-store, must-revalidate",
 			"Netlify-CDN-Cache-Control": "public, max-age=5",
 			"X-Robots-Tag": "noindex",

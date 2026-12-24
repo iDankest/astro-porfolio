@@ -20,13 +20,12 @@ Portfolio one-page construido con **Astro 5** (SSR con `@astrojs/node`, página 
 | `pnpm sync-reviews` | Regenera `src/data/reviews.ts` desde la exportación de LinkedIn |
 | `node scripts/generate-og.mjs` | Regenera la imagen Open Graph (`public/og.png`, 1200×630) |
 | `node scripts/record-previews.mjs [slug]` | Regraba los videos de hover de los proyectos live (`public/videos/*.webm`) |
-| `node --env-file=.env scripts/spotify-login.mjs` | Obtiene el token de Spotify para la tarjeta (una sola vez) |
 
 > Los scripts de Playwright usan la instalación global de Homebrew (`/opt/homebrew/lib/node_modules/playwright`).
 
-## Tarjeta de Spotify
+## Tarjeta de música
 
-`/api/spotify.svg` dibuja lo que estoy escuchando para el [README de mi perfil de GitHub](https://github.com/iDankest). No se enlaza desde la web. El código está en `src/lib/now-playing/`; sin claves o si Spotify falla, devuelve una tarjeta fija.
+`/api/now-playing.svg` dibuja lo que estoy escuchando en Spotify, según Last.fm, para el [README de mi perfil de GitHub](https://github.com/iDankest). No se enlaza desde la web. El código está en `src/lib/now-playing/`; sin claves o si Last.fm falla, devuelve una tarjeta fija.
 
 ## Estructura de datos
 
@@ -40,7 +39,7 @@ Los `.webm` de `public/videos/` se reproducen al hacer hover en cada card. Son r
 
 ## Variables de entorno
 
-Ver `.env.example`: `RESEND_API_KEY`, `CONTACT_EMAIL`, `FROM_EMAIL`, `FROM_NAME`, `AUTO_REPLY_EVENT`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, `GITHUB_STATS_TOKEN`.
+Ver `.env.example`: `RESEND_API_KEY`, `CONTACT_EMAIL`, `FROM_EMAIL`, `FROM_NAME`, `AUTO_REPLY_EVENT`, `LASTFM_API_KEY`, `LASTFM_USER`, `GITHUB_STATS_TOKEN`.
 
 ## Pendiente
 
