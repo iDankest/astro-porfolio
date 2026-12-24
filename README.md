@@ -23,6 +23,10 @@ Portfolio one-page construido con **Astro 5** (SSR con `@astrojs/node`, página 
 
 > Los scripts de Playwright usan la instalación global de Homebrew (`/opt/homebrew/lib/node_modules/playwright`).
 
+## Tarjeta de música
+
+`/api/now-playing.svg` dibuja lo que estoy escuchando en Spotify para el [README de mi perfil de GitHub](https://github.com/iDankest). No se enlaza desde la web. El código está en `src/lib/now-playing/`; los datos salen de [spotify-github-profile](https://github.com/kittinan/spotify-github-profile), sin claves. Si falla o caduca la autorización, muestra una tarjeta fija: se renueva volviendo a entrar en ese servicio con Spotify.
+
 ## Estructura de datos
 
 - `src/data/proyects.js` — proyectos del bento grid. Campos clave: `kind` (`web` | `app`, decide el chrome del mockup), `video` (preview en hover), `coverAlt`, `github` (omitir si el repo es privado), `featured`.
@@ -35,7 +39,7 @@ Los `.webm` de `public/videos/` se reproducen al hacer hover en cada card. Son r
 
 ## Variables de entorno
 
-Ver `.env.example`: `RESEND_API_KEY`, `CONTACT_EMAIL`, `FROM_EMAIL`, `FROM_NAME`, `AUTO_REPLY_EVENT`.
+Ver `.env.example`: `RESEND_API_KEY`, `CONTACT_EMAIL`, `FROM_EMAIL`, `FROM_NAME`, `AUTO_REPLY_EVENT`, `GITHUB_STATS_TOKEN`.
 
 ## Pendiente
 
