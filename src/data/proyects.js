@@ -12,6 +12,9 @@ import prismacrawler2 from '../assets/projects/prismacrawler-2.png';
 import reelify from '../assets/projects/reelify.png';
 import voiceprompt from '../assets/projects/voiceprompt.png';
 import keytrends3d from '../assets/projects/keytrends-3d.png';
+import afterwords from '../assets/projects/afterwords.png';
+import keytrendsSeoMcp from '../assets/projects/keytrends-seo-mcp.png';
+import keytrendsWpMcp from '../assets/projects/keytrends-wp-mcp.png';
 
 /**
  * @typedef {Object} Project
@@ -43,6 +46,39 @@ export const projects = [
         featured: true,
     },
     {
+        name: "Afterwords",
+        tag: "Self-hosted · IA",
+        tagline: "Mensajes de WhatsApp que esperan el momento adecuado",
+        cover: afterwords,
+        coverAlt: "Panel de Afterwords con los próximos mensajes programados, fechas importantes y estadísticas (datos de ejemplo)",
+        kind: "web",
+        tech: ["nuxt", "hono", "docker", "redis", "ts", "postgresql", "ollama"],
+        description: "Mensajes de WhatsApp programados y un asistente de IA que lee lo que te llega, lo resume y te propone respuestas. Se instala con Docker en tu propio servidor y puede usar un modelo local con Ollama.",
+        github: "https://github.com/iDankest/afterwords",
+    },
+    {
+        name: "Keytrends SEO MCP",
+        tag: "Servidor MCP · IA",
+        tagline: "Datos reales de Search Console para agentes de IA",
+        cover: keytrendsSeoMcp,
+        coverAlt: "Herramientas del servidor MCP de Keytrends para Google Search Console",
+        kind: "web",
+        tech: ["ts", "node", "mcp"],
+        description: "Servidor MCP que conecta agentes de IA con Google Search Console: rendimiento, indexación, sitemaps y visibilidad en IA. Cada respuesta indica de dónde sale el dato y cuánta confianza merece.",
+        github: "https://github.com/iDankest/keytrends-seo-mcp",
+    },
+    {
+        name: "PrismaCrawler 2.0",
+        tag: "Full Stack · IA · Game",
+        tagline: "Roguelike de acción + jardín idle, ahora con IA, Go y automatizaciones",
+        cover: prismacrawler2,
+        coverAlt: "Pantalla de Prisma Protocol (PrismaCrawler 2.0): roguelike de acción y jardín idle en pixel-art",
+        kind: "web",
+        tech: ["nuxt", "go", "phaser", "gemini", "vue", "ts", "python", "postgresql", "tailwind", "docker"],
+        description: "Continuación de PrismaCrawler hecha ecosistema: frontend Nuxt 4 + Vue 3 + Phaser 4 con dos juegos —el roguelike y el nuevo jardín idle The Garden— y un hub; backend en Go (Gin, GORM, PostgreSQL) y un backend de IA en Python/FastAPI con Gemini, RAG, bot de Discord y automatizaciones n8n.",
+        url: "https://prismacrawler-garden.vercel.app",
+    },
+    {
         name: "Keytrends 3D Landing",
         tag: "Next.js · 3D Web",
         tagline: "Landing interactiva 3D con Three.js, GSAP y React Three Fiber",
@@ -55,15 +91,15 @@ export const projects = [
         video: "/videos/keytrends.webm",
     },
     {
-        name: "PrismaCrawler 2.0",
-        tag: "Full Stack · IA · Game",
-        tagline: "Roguelike de acción + jardín idle, ahora con IA, Go y automatizaciones",
-        cover: prismacrawler2,
-        coverAlt: "Pantalla de Prisma Protocol (PrismaCrawler 2.0): roguelike de acción y jardín idle en pixel-art",
+        name: "Keytrends WordPress MCP",
+        tag: "Servidor MCP · IA",
+        tagline: "Un agente que gestiona y programa posts en WordPress",
+        cover: keytrendsWpMcp,
+        coverAlt: "Herramientas del servidor MCP de Keytrends para WordPress",
         kind: "web",
-        tech: ["nuxt", "go", "phaser", "gemini", "vue", "ts", "python", "postgresql", "tailwind", "docker"],
-        description: "Continuación de PrismaCrawler hecha ecosistema: frontend Nuxt 4 + Vue 3 + Phaser 4 con dos juegos —el roguelike y el nuevo jardín idle The Garden— y un hub; backend en Go (Gin, GORM, PostgreSQL) y un backend de IA en Python/FastAPI con Gemini, RAG, bot de Discord y automatizaciones n8n.",
-        url: "https://prismacrawler-garden.vercel.app",
+        tech: ["ts", "node", "mcp", "wordpress"],
+        description: "Servidor MCP para que un agente de IA gestione borradores, autores y categorías y programe tandas de posts en WordPress, sin instalar plugins.",
+        github: "https://github.com/iDankest/keytrends-wp-mcp",
     },
     {
         name: "VoicePrompt",

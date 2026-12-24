@@ -10,10 +10,10 @@ const featured = projects.find((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
 
 // Bento corto: solo los proyectos potentes. El resto vive en el carrusel "Archivo".
-const bentoRest = rest.slice(0, 3); // VoicePrompt, Orbix, PrismaCrawler
+const bentoRest = rest.slice(0, 3); // Afterwords, Keytrends SEO MCP, PrismaCrawler 2.0
 const archive = rest.slice(3);
 
-// VoicePrompt y Orbix a media fila; PrismaCrawler cierra en horizontal invertido.
+// Los dos primeros a media fila; el tercero cierra en horizontal invertido.
 const bentoSizes = ["b-3", "b-3", "b-flip"];
 const bentoOf = (i: number) => bentoSizes[i] ?? "b-3";
 ---
@@ -29,9 +29,8 @@ const bentoOf = (i: number) => bentoSizes[i] ?? "b-3";
 		</div>
 		<div class="header-right">
 			<p class="projects-intro">
-				Una selección de proyectos donde apliqué <em>front-end</em>,
-				integración de <em>APIs</em> y trabajo en equipo. Cada uno con su
-				propio contexto, su propio reto.
+				Productos propios, <em>agentes de IA</em>, servidores <em>MCP</em> y
+				mucho <em>front-end</em>. Cada uno con su propio contexto, su propio reto.
 			</p>
 			<div class="projects-count">
 				<span class="count-num">{String(projects.length).padStart(2, "0")}</span>
@@ -187,7 +186,7 @@ const bentoOf = (i: number) => bentoSizes[i] ?? "b-3";
 										</svg>
 									</span>
 								</a>
-							) : (
+							) : p.github ? null : (
 								<span class="action-cta disabled">
 									<span class="action-label">En desarrollo</span>
 									<span class="cta-dot" aria-hidden="true">

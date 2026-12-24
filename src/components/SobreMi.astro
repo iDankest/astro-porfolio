@@ -41,7 +41,7 @@ const socials = [
 			</h1>
 			<div class="hero-role reveal reveal-delay-3">
 				<span class="role-bracket">[</span>
-				<span class="role-text">Desarrollador Web · Front-End</span>
+				<span class="role-text">Full Stack · IA y agentes</span>
 				<span class="role-bracket">]</span>
 			</div>
 		</div>
@@ -52,7 +52,7 @@ const socials = [
 					src={perfil}
 					alt="Kilian Sánchez"
 					widths={[320, 400, 640, 800]}
-					sizes="(max-width: 900px) min(280px, 80vw), clamp(240px, 24vw, 320px)"
+					sizes="(max-width: 900px) min(350px, 100vw), clamp(300px, 30vw, 400px)"
 					quality={86}
 					format="webp"
 					loading="eager"
@@ -60,22 +60,21 @@ const socials = [
 				/>
 			</div>
 			<div class="portrait-tags">
-				<span class="tag">Vue.js</span>
+				<span class="tag">Vue</span>
 				<span class="tag">Astro</span>
-				<span class="tag">Tailwind</span>
-				<span class="tag">Node</span>
-				<span class="tag">Express</span>
+				<span class="tag">TypeScript</span>
+				<span class="tag">Agentes IA</span>
 			</div>
 		</div>
 
 		<div class="hero-bio reveal reveal-delay-4">
 			<p class="bio-lead">
-				<span class="bio-drop">A</span>pasionado del <em>Front-End</em>, construyendo interfaces que se sienten tan bien como se ven.
+				<span class="bio-drop">A</span>pasionado del <em>Front-End</em>, y ahora también de poner la <em>IA</em> a trabajar de verdad.
 			</p>
 			<p class="bio-body">
-				Mi enfoque está en los detalles: tipografía, movimiento, jerarquía. Gracias a una base sólida en
-				<em>Front-End</em> y conocimientos prácticos de <em>Back-End</em>, puedo llevar una idea desde
-				el boceto hasta producción — limpio, mantenible y con intención.
+				En Keytrends desarrollo producto web y automatizaciones con IA. Por mi cuenta construyo
+				<em>agentes</em>, <em>servidores MCP</em> y apps, y los despliego con Docker en mi propio servidor.
+				Cuido la tipografía, el movimiento y la jerarquía, y llevo una idea desde el boceto hasta producción.
 			</p>
 			<div class="hero-socials">
 				{socials.map((s) => (
@@ -270,6 +269,15 @@ const socials = [
 		border-radius: 999px;
 		color: var(--text-dim);
 		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	/* En móvil la columna mide 280px: se compactan para que quepan en una línea. */
+	@media (max-width: 900px) {
+		.tag {
+			letter-spacing: 0.04em;
+			padding-inline: 0.45rem;
+		}
 	}
 
 	.hero-bio {
