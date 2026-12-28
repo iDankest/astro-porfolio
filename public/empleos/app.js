@@ -643,7 +643,7 @@
         : "sin media salarial";
     const trackedCount = getActiveTrackedCount();
     const trackedPart = trackedCount > 0 ? ` · ${trackedCount} en seguimiento` : "";
-    headerSummary.textContent = `${jobs.length} visibles · ${highMatch} encaje alto · ${avgPart}${trackedPart} · 15 dic 2026`;
+    headerSummary.textContent = `${jobs.length} visibles · ${highMatch} encaje alto · ${avgPart}${trackedPart} · 25 dic 2026`;
   }
 
   function renderRows(jobs) {

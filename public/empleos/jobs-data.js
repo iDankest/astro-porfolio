@@ -1019,5 +1019,696 @@ window.JOBS_DATA = [
     matchGaps: [
       "Valoran n8n, CRM o soporte a equipo/alumnos; ideal para presentar este radar y tu trabajo diario con herramientas de IA",
     ],
+  },
+  {
+    id: "irium-murex-datamart-junior",
+    title: "Desarrollador/a Murex Datamart Junior",
+    company: "IRIUM Soluciones y Sistemas",
+    roleCategory: "data",
+    roleLabel: "Datos",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 22000,
+    salaryMax: 24000,
+    salaryText: "22.000 € – 24.000 €",
+    experienceBucket: "sin-experiencia",
+    experienceText: "Junior (desde 3 meses con Murex)",
+    stack: [
+      "Murex"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-22",
+    url: "https://www.infojobs.net/madrid/desarrollador-murex-datamart-junior-remoto/of-i5efe46288649f7aca039acd18a8ea8",
+    notes: "Pide al menos 3 meses con Murex Datamart. Presencialidad opcional si resides en Madrid.",
+    matchScore: 35,
+    matchTier: "baja",
+    matchStrengths: [
+      "Puesto junior en remoto"
+    ],
+    matchGaps: [
+      "Murex no figura en tu CV"
+    ]
+  },
+  {
+    id: "alvea-java-apx-lrba",
+    title: "Java Developer APX / ASO – LRBA",
+    company: "Alvea Soluciones Tecnológicas",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: false,
+    salaryMin: null,
+    salaryMax: null,
+    salaryText: "Salario no publicado",
+    experienceBucket: "1-ano",
+    experienceText: "1 año",
+    stack: [
+      "Java",
+      "APX/ASO"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-17",
+    url: "https://www.infojobs.net/madrid/java-developer-apx-aso-lrba-100-remoto/of-i74795000714704b8db844ec68ccde4",
+    notes: "Proyecto bancario; pide experiencia en APX, ASO y LRBA.",
+    matchScore: 30,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto"
+    ],
+    matchGaps: [
+      "Java y APX/ASO no figura en tu CV"
+    ]
+  },
+  {
+    id: "krell-cobol-junior",
+    title: "Programador/a Junior COBOL AS/400",
+    company: "Krell Consulting",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 18000,
+    salaryMax: 18000,
+    salaryText: "18.000 €",
+    experienceBucket: "1-ano",
+    experienceText: "1 año",
+    stack: [
+      "COBOL",
+      "AS/400"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.infojobs.net/alacant-alicante/programador-junior-cobol-400-teletrabajo/of-if2bd0e2cda41aa80f7807d507858c3",
+    notes: "Hay que residir en Murcia, Alicante o Castellón. Pide Grado Superior o similar.",
+    matchScore: 25,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto y pide desde 1 año"
+    ],
+    matchGaps: [
+      "COBOL y AS/400 no figuran en tu CV",
+      "Exige residir en Murcia, Alicante o Castellón"
+    ]
+  },
+  {
+    id: "mensoft-cobol-as400",
+    title: "Desarrollador/a COBOL AS/400",
+    company: "Mensoft Consultores",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 19000,
+    salaryMax: 19000,
+    salaryText: "19.000 €",
+    experienceBucket: "1-ano",
+    experienceText: "1 año",
+    stack: [
+      "COBOL",
+      "AS/400"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.infojobs.net/murcia/desarrollador-cobol-400-100-remoto-murcia-alicante-castellon/of-ie922ef66d4488db592b117e39cc958",
+    notes: "Hay que residir en Murcia, Alicante o Castellón.",
+    matchScore: 25,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto y pide desde 1 año"
+    ],
+    matchGaps: [
+      "COBOL y AS/400 no figuran en tu CV",
+      "Exige residir en Murcia, Alicante o Castellón"
+    ]
+  },
+  {
+    id: "exis-ti-cobol-as400",
+    title: "Desarrollador/a COBOL AS/400",
+    company: "EXIS-TI",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: false,
+    salaryMin: null,
+    salaryMax: null,
+    salaryText: "Salario no publicado",
+    experienceBucket: "1-ano",
+    experienceText: "1 año",
+    stack: [
+      "COBOL",
+      "AS/400"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.infojobs.net/murcia/desarrollador-cobol-400.-1-ano-experiencia.-remoto-ver-ubicaciones/of-i99267b7f2847a2b62c919d2df42dc3",
+    notes: "Hay que residir en Murcia, Alicante o Castellón.",
+    matchScore: 25,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto y pide desde 1 año"
+    ],
+    matchGaps: [
+      "COBOL y AS/400 no figuran en tu CV",
+      "Exige residir en Murcia, Alicante o Castellón"
+    ]
+  },
+  {
+    id: "serem-cobol-junior",
+    title: "Programador/a Jr COBOL AS/400",
+    company: "Serem",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: false,
+    salaryMin: null,
+    salaryMax: null,
+    salaryText: "Salario no publicado",
+    experienceBucket: "1-ano",
+    experienceText: "1 año",
+    stack: [
+      "COBOL",
+      "AS/400"
+    ],
+    portal: "Tecnoempleo",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.tecnoempleo.com/programador-jr-cobol-400-serem/ibm-as-400/rf-ff5b19aec2e0c341fe48",
+    notes: "Hay que residir en Murcia, Alicante o Castellón. Exige Ciclo Formativo de Grado Superior.",
+    matchScore: 22,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto y pide desde 1 año"
+    ],
+    matchGaps: [
+      "COBOL y AS/400 no figuran en tu CV",
+      "Exige residir en Murcia, Alicante o Castellón"
+    ]
+  },
+  {
+    id: "alvea-frontend-banca",
+    title: "Programador/a Frontend (Banca)",
+    company: "Alvea Soluciones Tecnológicas",
+    roleCategory: "fullstack",
+    roleLabel: "Full-Stack (Web / Frontend)",
+    isFrontendRelated: true,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: false,
+    salaryMin: null,
+    salaryMax: null,
+    salaryText: "Salario no publicado",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Cells"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-21",
+    url: "https://www.infojobs.net/madrid/programador-frontend-banca/of-ia5c3e7746d465783b51c2147e1170b",
+    notes: "De 1 a 5 años. Certificación en Cells imprescindible.",
+    matchScore: 38,
+    matchTier: "baja",
+    matchStrengths: [
+      "Rol Frontend en remoto"
+    ],
+    matchGaps: [
+      "Exige certificación Cells"
+    ]
+  },
+  {
+    id: "alvea-backend-banca",
+    title: "Programador/a Backend (Banca)",
+    company: "Alvea Soluciones Tecnológicas",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: false,
+    salaryMin: null,
+    salaryMax: null,
+    salaryText: "Salario no publicado",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Java",
+      "Spring",
+      "APX/ASO"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-21",
+    url: "https://www.infojobs.net/madrid/programador-backend-banca/of-i0aa65a1837477db45848af1d25c54f",
+    notes: "De 1 a 5 años. Certificación en APX y LRBA imprescindible.",
+    matchScore: 28,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto"
+    ],
+    matchGaps: [
+      "Exige certificación APX y LRBA"
+    ]
+  },
+  {
+    id: "tecdata-cells",
+    title: "Desarrollador Cells",
+    company: "Tecdata Engineering",
+    roleCategory: "fullstack",
+    roleLabel: "Full-Stack (Web / Frontend)",
+    isFrontendRelated: true,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 23000,
+    salaryMax: 36000,
+    salaryText: "23.000 € – 36.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Cells"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-24",
+    url: "https://www.infojobs.net/madrid/desarrollador-cells/of-i7d195f4421441eb9dadfc27cbf5cfa",
+    notes: "Frontend especializado en el framework Cells (banca).",
+    matchScore: 38,
+    matchTier: "baja",
+    matchStrengths: [
+      "Rol Frontend en remoto"
+    ],
+    matchGaps: [
+      "Cells no figura en tu CV"
+    ]
+  },
+  {
+    id: "experience-backend-apx",
+    title: "Desarrollador/a Backend APX / ASO",
+    company: "eXperience Ingeniería y Servicios",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 28000,
+    salaryMax: 30000,
+    salaryText: "28.000 € – 30.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "APX/ASO"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.infojobs.net/madrid/desarrollador-backend-apx-aso-100-remoto/of-i98f75cc5b241ffb223ebd50fbe906d",
+    notes: "Pide experiencia o certificación APX.",
+    matchScore: 28,
+    matchTier: "baja",
+    matchStrengths: [
+      "100% remoto"
+    ],
+    matchGaps: [
+      "APX/ASO no figura en tu CV"
+    ]
+  },
+  {
+    id: "mgt-java-apx",
+    title: "Desarrollador/a Java – APX",
+    company: "M&GT Consulting",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 33000,
+    salaryMax: 42000,
+    salaryText: "33.000 € – 42.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Java",
+      "APX/ASO",
+      "SQL",
+      "Git"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.infojobs.net/madrid/desarrollador-java-apx/of-ifb5295b7254f6bb561b5a6e530b82f",
+    notes: "Pide certificaciones APX/ASO/LRBA. Desplazamientos puntuales posibles.",
+    matchScore: 30,
+    matchTier: "baja",
+    matchStrengths: [
+      "SQL y Git figuran en tu CV"
+    ],
+    matchGaps: [
+      "Java y APX/ASO no figura en tu CV"
+    ]
+  },
+  {
+    id: "mgt-golang-aws",
+    title: "Desarrollador/a Backend Golang – AWS y Terraform",
+    company: "M&GT Consulting",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 30000,
+    salaryMax: 40000,
+    salaryText: "30.000 € – 40.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Go",
+      "AWS",
+      "API REST"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-18",
+    url: "https://www.infojobs.net/madrid/desarrollador-backend-golang-aws-terraform/of-i7f7df3abd64e40827ae2f9779142cf",
+    notes: "Golang, AWS, Terraform y CI/CD.",
+    matchScore: 48,
+    matchTier: "media",
+    matchStrengths: [
+      "Go y API REST figuran en tu CV"
+    ],
+    matchGaps: [
+      "AWS y Terraform no figuran en tu CV"
+    ]
+  },
+  {
+    id: "vipirsa-powercenter",
+    title: "Desarrollador/a Aplicaciones en PowerCenter",
+    company: "Vipirsa",
+    roleCategory: "data",
+    roleLabel: "Datos",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 23000,
+    salaryMax: 25000,
+    salaryText: "23.000 € – 25.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Java",
+      "SQL",
+      "Cloud"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "high",
+    publishedDate: "2026-12-16",
+    url: "https://www.infojobs.net/madrid/desarrollador-aplicaciones-powercenter-100-teletrabajo/of-id9e9a897b74aa8a43470c8772a6c0f",
+    notes: "ETL PowerCenter y Java. Inglés B2 obligatorio.",
+    matchScore: 28,
+    matchTier: "baja",
+    matchStrengths: [
+      "SQL figura en tu CV"
+    ],
+    matchGaps: [
+      "PowerCenter y Java no figuran en tu CV",
+      "Inglés B2"
+    ]
+  },
+  {
+    id: "infortec-java-etl",
+    title: "Desarrollador/a Java y ETL (PowerCenter)",
+    company: "Infortec Consultores",
+    roleCategory: "data",
+    roleLabel: "Datos",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 30000,
+    salaryMax: 36000,
+    salaryText: "30.000 € – 36.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Java",
+      "SQL",
+      "Cloud"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "high",
+    publishedDate: "2026-12-18",
+    url: "https://www.infojobs.net/madrid/desarrollador-java-etl-informatica-powercenter/of-i6567dcf83c4e5880d7d07fa4e24682",
+    notes: "Java y PowerCenter con Azure. Inglés B2.",
+    matchScore: 28,
+    matchTier: "baja",
+    matchStrengths: [
+      "SQL figura en tu CV"
+    ],
+    matchGaps: [
+      "PowerCenter y Java no figuran en tu CV",
+      "Inglés B2"
+    ]
+  },
+  {
+    id: "world-software-powercenter",
+    title: "Programador/a PowerCenter y Java",
+    company: "World Software Services",
+    roleCategory: "data",
+    roleLabel: "Datos",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 28000,
+    salaryMax: 33000,
+    salaryText: "28.000 € – 33.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "Java",
+      "SQL",
+      "Cloud"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "high",
+    publishedDate: "2026-12-14",
+    url: "https://www.infojobs.net/madrid/developer-programador-power-center-ipc-java/of-i3206127d3c462eb45e74048897e541",
+    notes: "Integración de datos en equipo internacional. Inglés B2.",
+    matchScore: 28,
+    matchTier: "baja",
+    matchStrengths: [
+      "SQL figura en tu CV"
+    ],
+    matchGaps: [
+      "PowerCenter y Java no figuran en tu CV",
+      "Inglés B2"
+    ]
+  },
+  {
+    id: "abalia-antifraude",
+    title: "Analista/Desarrollador técnico (Fraude y FinCrime)",
+    company: "Abalia",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 25000,
+    salaryMax: 29000,
+    salaryText: "25.000 € – 29.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 2 años",
+    stack: [
+      "SQL",
+      "Linux"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "high",
+    publishedDate: "2026-12-17",
+    url: "https://www.infojobs.net/madrid/analista-desarrollador-tecnico-prevencion-del-fraude-fincrime-remoto.-espana.-id/of-ifc265ff4c24c058729aef6b0d5d6e4",
+    notes: "Unix/Linux, Shell y PL/SQL sobre Oracle. Inglés B2.",
+    matchScore: 32,
+    matchTier: "baja",
+    matchStrengths: [
+      "Base en SQL"
+    ],
+    matchGaps: [
+      "PL/SQL y Shell no figuran en tu CV",
+      "Inglés B2"
+    ]
+  },
+  {
+    id: "boycor-ui-developer",
+    title: "UI Developer",
+    company: "Boycor",
+    roleCategory: "fullstack",
+    roleLabel: "Full-Stack (Web / Frontend)",
+    isFrontendRelated: true,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 33000,
+    salaryMax: 36000,
+    salaryText: "33.000 € – 36.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 3 años",
+    stack: [
+      "HTML",
+      "CSS",
+      "Sass",
+      "JavaScript",
+      "Symfony",
+      "Git"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-23",
+    url: "https://www.infojobs.net/madrid/ui-developer-remoto/of-i1d2a22edf14e128261a2268ba98adb",
+    notes: "Maquetación desde Figma, Sass/BEM, Twig y Symfony, accesibilidad y Claude Code.",
+    matchScore: 74,
+    matchTier: "media",
+    matchStrengths: [
+      "HTML, CSS, JavaScript, Symfony, Git y Claude Code encajan con tu perfil"
+    ],
+    matchGaps: [
+      "Pide 3 años",
+      "Sass, BEM y Twig no figuran en tu CV"
+    ]
+  },
+  {
+    id: "agioglobal-fullstack-ia",
+    title: "Desarrollador/a Full Stack – IA y Agentes",
+    company: "AgioGlobal Technology",
+    roleCategory: "fullstack",
+    roleLabel: "Full-Stack (Web / Frontend)",
+    isFrontendRelated: true,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 29000,
+    salaryMax: 33000,
+    salaryText: "29.000 € – 33.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 3 años",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Vue",
+      "TypeScript",
+      "IA",
+      "API REST",
+      "Docker"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-21",
+    url: "https://www.infojobs.net/madrid/desarrollador-full-stack-inteligencia-artificial-agentes-ia.-proyecto-estable/of-idc032f86bf4287a95bea56e9cbd779",
+    notes: "Teletrabajo con reuniones puntuales en Madrid. Backend en Java/Spring e integración de LLM.",
+    matchScore: 58,
+    matchTier: "media",
+    matchStrengths: [
+      "Vue, TypeScript, IA y Docker figuran en tu CV"
+    ],
+    matchGaps: [
+      "Java y Spring no figuran en tu CV",
+      "Pide 3 años"
+    ]
+  },
+  {
+    id: "irium-backend-python",
+    title: "Desarrollador/a Backend Python (IA)",
+    company: "IRIUM Soluciones y Sistemas",
+    roleCategory: "backend",
+    roleLabel: "Backend",
+    isFrontendRelated: false,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: 36000,
+    salaryMax: 42000,
+    salaryText: "36.000 € – 42.000 €",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 3 años",
+    stack: [
+      "Python",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Cloud",
+      "IA"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "none",
+    publishedDate: "2026-12-22",
+    url: "https://www.infojobs.net/madrid/desarrollador-backend-python-100-remoto/of-i42240db9524fd8a1056162b5bf3677",
+    notes: "Plataforma agéntica en GCP. Requisitos muy exigentes para el límite de experiencia.",
+    matchScore: 45,
+    matchTier: "media",
+    matchStrengths: [
+      "Python, TypeScript, Node.js y PostgreSQL figuran en tu CV"
+    ],
+    matchGaps: [
+      "Pide experiencia sólida en eventos y GCP",
+      "Pide 3 años"
+    ]
+  },
+  {
+    id: "spainlink-nextjs",
+    title: "Desarrollador/a Full Stack (Next.js) – iOS y Android",
+    company: "Spainlink",
+    roleCategory: "fullstack",
+    roleLabel: "Full-Stack (Web / Frontend)",
+    isFrontendRelated: true,
+    modality: "remoto",
+    location: "España (100% Remoto)",
+    hasSalary: true,
+    salaryMin: null,
+    salaryMax: null,
+    salaryText: "7 € – 18 € por hora",
+    experienceBucket: "carta-reyes",
+    experienceText: "Carta a los Reyes · 3 años",
+    stack: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "SQL"
+    ],
+    portal: "InfoJobs",
+    englishRequirement: "b1",
+    publishedDate: "2026-12-18",
+    url: "https://www.infojobs.net/santa-cruz-de-tenerife/desarrollador-full-stack-next.js-apps-ios-android/of-i5e23ac46ec4367bbc0614bb0efcc8e",
+    notes: "Freelance a tiempo parcial (15–20 h/semana). Exige una app publicada en App Store o Google Play.",
+    matchScore: 55,
+    matchTier: "media",
+    matchStrengths: [
+      "Next.js, React, TypeScript y PostgreSQL figuran en tu CV"
+    ],
+    matchGaps: [
+      "Pide 3 años en producción",
+      "Exige una app publicada en tienda"
+    ]
   }
 ];
